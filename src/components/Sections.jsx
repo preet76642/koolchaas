@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useInView } from 'framer-motion'
 import {
-  anatomy, kulchas, curries, meals, featured, menu, menuTabs, stats, reasons, stores, storeCities, footerLinks, email, address,
+  anatomy, kulchas, curries, meals, featured, menu, menuTabs, menuNotes, stats, reasons, stores, storeCities, footerLinks, email, address,
   STOREFRONT, SWIGGY_LOGO, ZOMATO_LOGO, MASCOT, MOOD, INSTAGRAM, MENU_URL, FRANCHISE_URL, STORES_URL, ABOUT_URL, SITE,
 } from '../data'
 import { Arrow, Lines, Fade, Counter, SOFT } from './Layout'
@@ -58,7 +58,7 @@ export function Intro() {
   return (
     <section className="story" id="story">
       <div className="wrap story-in">
-        <div className="story-slot" data-slot aria-hidden />
+        <div className="story-slot" data-slot data-drink="chaach" aria-hidden />
         <div className="story-copy">
           <Label>Our story</Label>
           <p>Since 2018, one tawa and one belief: a kulcha should be flavourful, and made in a kitchen you can trust.</p>
@@ -190,9 +190,9 @@ export function Menu() {
             <h2 className="h2"><Lines lines={[<span key="p">Pick your <em className="serif">plate</em></span>]} /></h2>
           </div>
           <div className="menu-slot" data-slot aria-hidden />
-          <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">Full menu with prices <Arrow /></a>
+          <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">View the menu card <Arrow /></a>
         </div>
-        <div className="tabs" role="tablist" aria-label="Menu categories">
+        <div className="tabs" role="tablist" aria-label="Menu categories" data-slot data-hide>
           {menuTabs.map((t) => (
             <button key={t} role="tab" aria-selected={t === tab} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>
               {t === tab && <motion.span layoutId="tab" className="tab-bg" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
@@ -200,19 +200,31 @@ export function Menu() {
             </button>
           ))}
         </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p key={tab} className="menu-note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>{menuNotes[tab]}</motion.p>
+        </AnimatePresence>
         <motion.div className="cards" layout>
           <AnimatePresence mode="popLayout" initial={false}>
             {items.map((m, n) => (
-              <motion.a key={m.img} href={MENU_URL} target="_blank" rel="noreferrer" className="card" layout
+              <motion.a key={m.name} href={MENU_URL} target="_blank" rel="noreferrer" className="card" layout
                 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, ease: SOFT, delay: n * 0.04 }}>
-                <div className="card-img"><img src={m.img} alt={`${m.name}, ${m.tag.toLowerCase()}`} loading="lazy" /></div>
+                <div className="card-img">
+                  <img src={m.img} alt={m.name} loading="lazy" />
+                  {m.badge && <span className={`card-badge ${m.badge === 'New' ? 'new' : ''}`}>{m.badge === 'New' ? 'Newly introduced' : '★ Bestseller'}</span>}
+                </div>
                 <h3>{m.name}</h3>
-                <span>{m.tag}</span>
+                {m.desc && <p className="card-desc">{m.desc}</p>}
+                <div className="prices">
+                  {m.prices.map((x) => (
+                    <span key={x.l}><small>{x.l === 'Price' ? 'Price' : x.l}</small>₹{x.v}</span>
+                  ))}
+                </div>
               </motion.a>
             ))}
           </AnimatePresence>
         </motion.div>
+        <p className="menu-fine">100% pure vegetarian · Rates inclusive of taxes · T&amp;C apply · Items subject to availability</p>
       </div>
     </section>
   )
@@ -295,7 +307,7 @@ export function Trust() {
               <circle cx="200" cy="200" r="150" />
               <text><textPath href="#why-ring" textLength="1100">{RING.toUpperCase()}</textPath></text>
             </svg>
-            <div className="why-slot" data-slot data-lassi aria-hidden />
+            <div className="why-slot" data-slot data-drink="lassi" aria-hidden />
           </div>
           <div className="why-col r">{reasons.slice(3).map((r, i) => <WhyItem key={r.title} r={r} i={i + 3} />)}</div>
         </div>
@@ -377,7 +389,7 @@ export function Visit() {
                 <span><img src={ZOMATO_LOGO} alt="Zomato" loading="lazy" /></span>
               </div>
             </div>
-            <div className="deliver-slot" data-slot data-lassi aria-hidden />
+            <div className="deliver-slot" data-slot data-drink="shikanji" aria-hidden />
           </div>
           <a href={FRANCHISE_URL} target="_blank" rel="noreferrer" className="fr-card" id="franchise">
             <img className="fr-bg" src={STOREFRONT} alt="" loading="lazy" />
@@ -402,7 +414,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot-top">
           <h2 className="foot-h"><Lines lines={[<span key="b">Bhookh lagi <em className="serif">hai?</em></span>]} /></h2>
-          <div className="foot-slot" data-slot data-lassi aria-hidden />
+          <div className="foot-slot" data-slot data-drink="lassi" aria-hidden />
           <a href={STORES_URL} target="_blank" rel="noreferrer" className="kbtn kbtn-primary">Find a store <Arrow /></a>
         </div>
         <div className="foot-cols">
