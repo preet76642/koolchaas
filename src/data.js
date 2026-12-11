@@ -19,10 +19,10 @@ export const email = 'crm@koolchaas.com'
 export const address = 'Sector 42, Gurugram 122002'
 
 export const nav = [
-  { label: 'Our story', href: '#story', img: `${WP}/2026/07/g2.webp` },
+  { label: 'Featured', href: '#featured', img: `${WP}/2026/11/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.webp` },
+  { label: 'Menu', href: '#menu', img: `${WP}/2026/11/Aloo-Pyaaz-Special-Thali.webp` },
   { label: 'Anatomy', href: '#anatomy', img: KULCHA_TOP },
-  { label: 'Menu', href: '#menu', img: `${WP}/2026/12/Artboard-1.webp` },
-  { label: 'Build a meal', href: '#build', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
+  { label: 'Build a meal', href: '#build', img: `${WP}/2026/11/Street-Style-Tawa-Kulcha-with-Matra-Chatka.webp` },
   { label: 'Stores', href: '#visit', img: STOREFRONT },
   { label: 'Franchise', href: '#franchise', img: STOREFRONT },
 ]
@@ -123,4 +123,38 @@ export const footerLinks = [
   { label: 'FAQs', href: `${SITE}/faqs/` },
   { label: 'Career', href: `${SITE}/career/` },
   { label: 'Contact us', href: CONTACT_URL },
+]
+
+// Real dish photos from the current site (transparent cut-outs), used by the featured showcase and the menu grid.
+const CUT = (name) => `${WP}/2026/11/${name}.webp`
+
+export const featured = [
+  { name: 'Aloo Pyaaz Amritsari Kulcha', word: 'Amritsari', tag: 'With Chana Punjabi', kind: 'Kulcha', color: '#c2581b', img: CUT('Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi'), text: 'Crisp, flaky layers stuffed with spiced aloo-pyaaz, served with Chana Punjabi and a dollop of makhan.' },
+  { name: 'Street Style Tawa Kulcha', word: 'Tawa', tag: 'With Matra Chatka', kind: 'Kulcha', color: '#5f7d2a', img: CUT('Street-Style-Tawa-Kulcha-with-Matra-Chatka'), text: 'Soft kulcha toasted on the tawa, street style, paired with tangy Matra Chatka.' },
+  { name: 'Vada Kulcha', word: 'Vada', tag: 'Street favourite', kind: 'Kulcha', color: '#b0482a', img: CUT('Vada-Kulcha'), text: 'A crunchy vada tucked inside a soft kulcha with chutneys. Street food, Koolchaas style.' },
+  { name: 'Bheega Kulcha', word: 'Bheega', tag: 'Soaked in chana', kind: 'Kulcha', color: '#8f2f1c', img: CUT('Bheega-Kulcha'), text: 'Kulcha soaked in hot, spiced chana gravy and finished with onions and coriander.' },
+  { name: 'Aloo Pyaaz Special Thali', word: 'Thali', tag: 'The full spread', kind: 'Thali', color: '#a8761c', img: CUT('Aloo-Pyaaz-Special-Thali'), text: 'Kulcha, curry, chaat and a chilled lassi. Everything you want, on one plate.' },
+  { name: 'Chocolate Kulcha', word: 'Choco', tag: 'Sweet ending', kind: 'Dessert', color: '#5a3020', img: CUT('chocolate-kulcha-2'), text: 'A warm kulcha loaded with melting chocolate. Dessert, the Koolchaas way.' },
+]
+
+export const menuTabs = ['Kulchas', 'Thalis & combos', 'Tikka & chaat', 'Drinks']
+export const menu = [
+  { tab: 'Kulchas', name: 'Aloo Pyaaz Amritsari Kulcha', tag: 'With Chana Punjabi', img: CUT('Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi') },
+  { tab: 'Kulchas', name: 'Aloo Pyaaz Amritsari Kulcha', tag: 'With Paneer Makhani', img: CUT('Aloo-Pyaaz-Amritsari-Kulcha-with-Paneer-Makhani') },
+  { tab: 'Kulchas', name: 'Street Style Tawa Kulcha', tag: 'With Matra Chatka', img: CUT('Street-Style-Tawa-Kulcha-with-Matra-Chatka') },
+  { tab: 'Kulchas', name: 'Street Style Tawa Kulcha', tag: 'With Paneer Makhani', img: CUT('Street-Style-Tawa-Kulcha-with-Paneer-Makhani') },
+  { tab: 'Kulchas', name: 'Vada Kulcha', tag: 'Street favourite', img: CUT('Vada-Kulcha') },
+  { tab: 'Kulchas', name: 'Bheega Kulcha', tag: 'Soaked in chana', img: CUT('Bheega-Kulcha') },
+  { tab: 'Kulchas', name: 'Garlic Kulcha', tag: 'With dip', img: CUT('Garlic-Kulcha-2') },
+  { tab: 'Kulchas', name: 'Chocolate Kulcha', tag: 'Dessert', img: CUT('chocolate-kulcha-2') },
+  { tab: 'Thalis & combos', name: 'Aloo Pyaaz Special Thali', tag: 'Thali', img: CUT('Aloo-Pyaaz-Special-Thali') },
+  { tab: 'Thalis & combos', name: 'Aloo Masala Thali', tag: 'Thali', img: CUT('Aloo-Masala-Thali') },
+  { tab: 'Thalis & combos', name: 'Amritsari Combo Meal', tag: 'Combo', img: CUT('Amritsari-Combo-Meal') },
+  { tab: 'Thalis & combos', name: 'Street Style Tawa Kulcha Combo', tag: 'Combo', img: CUT('Street-Style-Tawa-Kulcha-Combo-Meal') },
+  { tab: 'Tikka & chaat', name: 'Paneer Tikka', tag: 'From the tandoor', img: CUT('Paneer-Tikka-1') },
+  { tab: 'Tikka & chaat', name: 'Soya Chaap Tikka', tag: 'From the tandoor', img: CUT('Soya-Chaap-Tikka-1') },
+  { tab: 'Tikka & chaat', name: 'Chana Papdi Chaat', tag: 'Chaat', img: CUT('Chana-Papdi-Chaat') },
+  { tab: 'Drinks', name: 'Sweet Lassi', tag: 'Chilled', img: CUT('Sweet-Lassi') },
+  { tab: 'Drinks', name: 'Masala Chaach', tag: 'Chilled', img: CUT('Masala-Chaach') },
+  { tab: 'Drinks', name: 'Shikanji', tag: 'Chilled', img: CUT('Shikanji') },
 ]

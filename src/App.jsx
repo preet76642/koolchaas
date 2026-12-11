@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Preloader, Header, useSmoothScroll } from './components/Layout'
-import { Hero, Intro, Anatomy, Signatures, BuildMeal, Trust, Game, Visit, Footer } from './components/Sections'
+import { Hero, Featured, Intro, Menu, Anatomy, BuildMeal, Trust, Game, Visit, Footer } from './components/Sections'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -23,9 +23,10 @@ export default function App() {
           <Header />
           <main>
             <Hero />
+            <Featured />
             <Intro />
+            <Menu />
             <Anatomy />
-            <Signatures />
             <BuildMeal />
             <Trust />
             <Visit />

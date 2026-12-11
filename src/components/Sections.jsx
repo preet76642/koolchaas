@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useInView } from 'framer-motion'
 import {
-  manifesto, anatomy, kulchas, curries, meals, signatures, stats, reasons, stores, footerLinks, email, address,
+  anatomy, kulchas, curries, meals, featured, menu, menuTabs, stats, reasons, stores, footerLinks, email, address,
   STOREFRONT, INSTAGRAM, MENU_URL, FRANCHISE_URL, STORES_URL, ABOUT_URL, SITE,
 } from '../data'
 import { Arrow, Lines, Fade, Counter, SOFT } from './Layout'
@@ -46,7 +46,7 @@ export function Hero() {
             India's No. 1 kulcha brand. Stuffed, layered and baked crisp, served with love at 7 outlets.
           </motion.p>
           <motion.div className="hero-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.9, ease: SOFT }}>
-            <a href="#menu" className="kbtn kbtn-primary">Explore the menu <Arrow /></a>
+            <a href="#featured" className="kbtn kbtn-primary">Explore the menu <Arrow /></a>
             <a href="#visit" className="kbtn kbtn-line">Find a store</a>
           </motion.div>
         </div>
@@ -55,14 +55,17 @@ export function Hero() {
   )
 }
 
-/* ================= Intro: one statement, three numbers ================= */
+/* ================= Story: one compact strip ================= */
 export function Intro() {
   return (
-    <section className="intro" id="story">
-      <div className="wrap narrow">
-        <Label>Our story</Label>
-        <Fade><p className="intro-text">{manifesto}</p></Fade>
-        <div className="intro-stats">
+    <section className="story" id="story">
+      <div className="wrap story-in">
+        <div className="story-copy">
+          <Label>Our story</Label>
+          <p>Since 2018, one tawa and one belief: a kulcha should be flavourful, and made in a kitchen you can trust.</p>
+          <a href={ABOUT_URL} target="_blank" rel="noreferrer" className="link">Read our story <Arrow /></a>
+        </div>
+        <div className="story-stats">
           {stats.filter((s) => s.label !== 'Years').map((s) => (
             <div key={s.label}>
               <span className="num"><Counter value={s.value} suffix={s.suffix} pad={1} /></span>
@@ -70,7 +73,6 @@ export function Intro() {
             </div>
           ))}
         </div>
-        <a href={ABOUT_URL} target="_blank" rel="noreferrer" className="link">Read our story <Arrow /></a>
       </div>
     </section>
   )
@@ -112,58 +114,105 @@ export function Anatomy() {
   )
 }
 
-/* ================= Menu spotlight ================= */
-const SPOT_MS = 5000
-export function Signatures() {
+/* ================= Featured: one dish, big, on its own colour ================= */
+const FEAT_MS = 5500
+export function Featured() {
   const [i, setI] = useState(0)
+  const [dir, setDir] = useState(1)
   const [paused, setPaused] = useState(false)
   const box = useRef(null)
-  const visible = useInView(box, { amount: 0.4 })
+  const visible = useInView(box, { amount: 0.35 })
   const run = visible && !paused
-  const dish = signatures[i]
-  const step = (d) => setI((v) => (v + d + signatures.length) % signatures.length)
+  const dish = featured[i]
+  const go = (n, d) => { setDir(d); setI((n + featured.length) % featured.length) }
   useEffect(() => {
     if (!run) return
-    const t = setTimeout(() => step(1), SPOT_MS)
+    const t = setTimeout(() => go(i + 1, 1), FEAT_MS)
     return () => clearTimeout(t)
   }, [run, i])
   return (
-    <section className="spot" id="menu" ref={box}>
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <Label>The menu</Label>
-            <h2 className="h2"><Lines lines={['Signature plates']} /></h2>
-          </div>
-          <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">Full menu <Arrow /></a>
-        </div>
-        <div className="spot-stage" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
-          <AnimatePresence initial={false}>
-            <motion.img key={dish.img} src={dish.img} alt={`${dish.name}, ${dish.tag.toLowerCase()}`} className="spot-img"
-              initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1, ease: SOFT }} />
-          </AnimatePresence>
-        </div>
-        <div className="spot-row">
+    <section className="feat" id="featured" ref={box} style={{ '--fc': dish.color }} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+      <div className="feat-word" aria-hidden>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span key={dish.word} initial={{ y: '40%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-40%', opacity: 0 }} transition={{ duration: 0.8, ease: SOFT }}>{dish.word}</motion.span>
+        </AnimatePresence>
+      </div>
+      <div className="feat-stage">
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.img key={dish.img} src={dish.img} alt={`${dish.name}, ${dish.tag.toLowerCase()}`} className="feat-img" custom={dir}
+            variants={{
+              enter: (d) => ({ x: `${d * 60}%`, rotate: d * 40, opacity: 0, scale: 0.8 }),
+              center: { x: 0, rotate: 0, opacity: 1, scale: 1 },
+              exit: (d) => ({ x: `${-d * 60}%`, rotate: -d * 40, opacity: 0, scale: 0.8 }),
+            }}
+            initial="enter" animate="center" exit="exit" transition={{ duration: 0.9, ease: SOFT }} draggable="false" />
+        </AnimatePresence>
+        <span className="badge b1"><b>100%</b>pure veg</span>
+        <span className="badge b2"><b>{dish.kind}</b>{dish.tag}</span>
+      </div>
+      <div className="wrap feat-bar">
+        <div className="feat-info">
+          <p className="label">Featured · {String(i + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}</p>
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={dish.name} className="spot-info" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35, ease: SOFT }}>
-              <h3>{dish.name}</h3>
+            <motion.div key={dish.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: SOFT }}>
+              <h2>{dish.name}</h2>
               <p>{dish.text}</p>
             </motion.div>
           </AnimatePresence>
-          <div className="spot-nav">
-            <div className="dots" role="tablist" aria-label="Dishes">
-              {signatures.map((s, n) => (
-                <button key={s.name} role="tab" aria-selected={n === i} aria-label={s.name} className={n === i ? 'on' : ''} onClick={() => setI(n)}>
-                  {n === i && <span key={`${i}-${run}`} style={{ animationDuration: `${SPOT_MS}ms`, animationPlayState: run ? 'running' : 'paused' }} />}
-                </button>
-              ))}
-            </div>
-            <div className="arrows">
-              <button onClick={() => step(-1)} aria-label="Previous dish">←</button>
-              <button onClick={() => step(1)} aria-label="Next dish">→</button>
-            </div>
+        </div>
+        <div className="feat-nav">
+          <div className="feat-thumbs">
+            {featured.map((f, n) => (
+              <button key={f.name} className={n === i ? 'on' : ''} onClick={() => go(n, n > i ? 1 : -1)} aria-label={f.name} aria-pressed={n === i}>
+                <img src={f.img} alt="" />
+              </button>
+            ))}
+          </div>
+          <div className="arrows">
+            <button onClick={() => go(i - 1, -1)} aria-label="Previous dish">←</button>
+            <button onClick={() => go(i + 1, 1)} aria-label="Next dish">→</button>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/* ================= Menu: every dish as a card, by category ================= */
+export function Menu() {
+  const [tab, setTab] = useState(menuTabs[0])
+  const items = menu.filter((m) => m.tab === tab)
+  return (
+    <section className="menu-sec" id="menu">
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <Label>Our menu</Label>
+            <h2 className="h2"><Lines lines={['Pick your plate']} /></h2>
+          </div>
+          <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">Full menu with prices <Arrow /></a>
+        </div>
+        <div className="tabs" role="tablist" aria-label="Menu categories">
+          {menuTabs.map((t) => (
+            <button key={t} role="tab" aria-selected={t === tab} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>
+              {t === tab && <motion.span layoutId="tab" className="tab-bg" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
+              <span>{t}</span>
+            </button>
+          ))}
+        </div>
+        <motion.div className="cards" layout>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {items.map((m, n) => (
+              <motion.a key={m.img} href={MENU_URL} target="_blank" rel="noreferrer" className="card" layout
+                initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.5, ease: SOFT, delay: n * 0.04 }}>
+                <div className="card-img"><img src={m.img} alt={`${m.name}, ${m.tag.toLowerCase()}`} loading="lazy" /></div>
+                <h3>{m.name}</h3>
+                <span>{m.tag}</span>
+              </motion.a>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )
