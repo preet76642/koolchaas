@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/wp/:path*", "destination": "https://linen-dugong-150136.hostingersite.com/wp-content/uploads/:path*" }
+  ]
+}
