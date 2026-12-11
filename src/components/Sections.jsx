@@ -41,7 +41,7 @@ export function Hero() {
           <Label>Mera wala kulcha · Since 2018</Label>
           <h1 className="hero-h"><Lines delay={0.1} lines={[<span key="k"><em>Kulcha</em> khao,</span>, 'baaki sab', 'bhool jao.']} /></h1>
           <motion.p className="hero-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.9, ease: SOFT }}>
-            India's No. 1 kulcha brand. Stuffed, layered and baked crisp, served with love at 7 outlets.
+            India's No. 1 Kulcha Brand. Good Kulchas, made with love in a kitchen you can trust.
           </motion.p>
           <motion.div className="hero-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.9, ease: SOFT }}>
             <a href="#featured" className="kbtn kbtn-primary">Explore the menu <Arrow /></a>
@@ -61,7 +61,7 @@ export function Intro() {
         <div className="story-slot" data-slot data-drink="chaach" aria-hidden />
         <div className="story-copy">
           <Label>Our story</Label>
-          <p>Since 2018, one tawa and one belief: a kulcha should be flavourful, and made in a kitchen you can trust.</p>
+          <p>It began in 2018 with one outlet, one tawa, and one strong belief that a Kulcha should be flavourful and made in a kitchen you can trust.</p>
           <a href={ABOUT_URL} target="_blank" rel="noreferrer" className="link">Read our story <Arrow /></a>
         </div>
         <div className="story-stats">
@@ -147,7 +147,12 @@ export function Featured() {
             initial="enter" animate="center" exit="exit" transition={{ duration: 0.9, ease: SOFT }} draggable="false" />
         </AnimatePresence>
         <span className="badge b1"><b>100%</b>pure veg</span>
-        <span className="badge b2"><b>{dish.kind}</b>{dish.tag}</span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span key={dish.name} className="price-tag" initial={{ opacity: 0, y: 10, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: -3 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.45, ease: SOFT }}>
+            <small>{dish.tag}</small>
+            <b>{dish.kind}</b>
+          </motion.span>
+        </AnimatePresence>
       </div>
       <div className="wrap feat-bar">
         <div className="feat-info">
@@ -187,7 +192,7 @@ export function Menu() {
         <div className="sec-head">
           <div>
             <Label>Our menu</Label>
-            <h2 className="h2"><Lines lines={[<span key="p">Pick your <em className="serif">plate</em></span>]} /></h2>
+            <h2 className="h2"><Lines lines={[<span key="p">Our <em className="serif">menu</em></span>]} /></h2>
           </div>
           <div className="menu-slot" data-slot aria-hidden />
           <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">View the menu card <Arrow /></a>
@@ -344,7 +349,7 @@ export function Visit() {
         <div className="visit-head">
           <Label>Visit us</Label>
           <h2 className="h2"><Lines lines={[<span key="f">Find a <em className="serif">Koolchaas</em></span>, 'near you']} /></h2>
-          <p>{stores.length} outlets across Delhi, Gurugram and Rewa. Open 11am to 11pm, every day.</p>
+          <p>7 outlets: 6 in Delhi-NCR and 1 in Rewa, Madhya Pradesh. There's a good chance a Koolchaas outlet is just around the corner.</p>
         </div>
         <div className="visit-grid">
           <Fade className="visit-photo" y={40}>
@@ -383,7 +388,7 @@ export function Visit() {
             <div className="deliver-text">
               <Label>Home delivery</Label>
               <h3>Bahar jaane ka mann nahi? <em className="serif">Koi baat nahi.</em></h3>
-              <p>Your kulcha comes to you, just as hot and fresh as at our outlets. Open your favourite app, order, and chillax.</p>
+              <p>We'll send your Kulcha your way right away, and it'll taste just as hot, fresh, and delicious as it does at our outlets. Just open your favourite app, order, and chillax.</p>
               <div className="apps">
                 <span><img src={SWIGGY_LOGO} alt="Swiggy" loading="lazy" /></span>
                 <span><img src={ZOMATO_LOGO} alt="Zomato" loading="lazy" /></span>
@@ -396,8 +401,9 @@ export function Visit() {
             <img className="fr-mascot" src={MASCOT} alt="The Koolchaas mascot holding a kulcha" loading="lazy" />
             <div className="fr-text">
               <Label>Franchise</Label>
-              <h3>Bring Koolchaas to <em className="serif">your city.</em></h3>
-              <span className="kbtn kbtn-primary">Partner with us <Arrow /></span>
+              <h3>Become a franchise <em className="serif">partner.</em></h3>
+              <p className="fr-sub">Great Kulchas deserve to go places. Great partners help them get there.</p>
+              <span className="kbtn kbtn-primary">Partner With Us <Arrow /></span>
             </div>
           </a>
         </div>
@@ -413,7 +419,7 @@ export function Footer() {
     <footer className="footer" id="contact">
       <div className="wrap">
         <div className="foot-top">
-          <h2 className="foot-h"><Lines lines={[<span key="b">Bhookh lagi <em className="serif">hai?</em></span>]} /></h2>
+          <h2 className="foot-h"><Lines lines={[<span key="b">Bhookh lagi <em className="serif">hai?</em></span>, 'Koolchaas chalein.']} /></h2>
           <div className="foot-slot" data-slot data-drink="lassi" aria-hidden />
           <a href={STORES_URL} target="_blank" rel="noreferrer" className="kbtn kbtn-primary">Find a store <Arrow /></a>
         </div>

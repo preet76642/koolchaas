@@ -3,7 +3,7 @@
 // (and the matching proxy target in vite.config.js and vercel.json).
 export const SITE = 'https://linen-dugong-150136.hostingersite.com'
 // Images are served through a same-origin proxy (/wp -> SITE/wp-content/uploads) so WebGL can use them as textures.
-const WP = '/wp'
+export const WP = '/wp'
 export const CONTACT_URL = `${SITE}/contact-us/`
 export const FRANCHISE_URL = `${SITE}/franchise/`
 export const MENU_URL = `${SITE}/menu/`
@@ -33,18 +33,19 @@ export const manifesto = 'It began in 2018 with one outlet, one tawa, and one st
 export const manifestoHighlights = ['kulcha', 'trust.', 'history.']
 
 /** Exploded kulcha, top layer first. */
+// Each layer's note is taken from the current site's menu and about pages
 export const anatomy = [
-  { word: 'Masala.', name: 'Coriander & masala', text: 'A last shower of fresh coriander and our own spice mix, scattered over the top.' },
-  { word: 'Makhan.', name: 'White butter', text: 'A generous dollop of makhan that melts into every flaky crack.' },
-  { word: 'Crust.', name: 'The golden crust', text: 'Baked till crisp and blistered outside, soft and layered within.' },
-  { word: 'Stuffing.', name: 'Aloo-pyaaz stuffing', text: 'Spiced potato, onion and green chilli, packed right to the edges.' },
-  { word: 'Dough.', name: 'The dough', text: 'Our original recipe, unchanged since day one, made in an open kitchen you can watch.' },
+  { word: 'Masala.', name: 'Regular, Masala or Desi Ghee', text: 'Every Amritsari Kulcha comes three ways. The Desi Ghee price applies to whole-wheat kulcha.' },
+  { word: 'Makhan.', name: 'Served hot', text: 'Made fresh, served hot. Always.' },
+  { word: 'Crust.', name: 'Amritsari or Tawa', text: 'Amritsari Kulcha, or Street Style Tawa Kulcha: 2 pieces per plate on a Masala Dhania or Whole Wheat base.' },
+  { word: 'Stuffing.', name: 'The stuffing', text: 'Spiced potato, potato and onion, potato, onion and cottage cheese, or generously stuffed spiced paneer.' },
+  { word: 'Dough.', name: 'Original recipe', text: 'Our open-kitchen concept and original recipes have remained unchanged since day one.' },
 ]
 
 /** Meal builder: pick a kulcha and a curry. `curry` tints the 3D katori, `bits` picks what floats in it. */
 export const kulchas = [
-  { id: 'amritsari', name: 'Amritsari Kulcha', note: 'Stuffed, layered, baked crisp. The original.' },
-  { id: 'tawa', name: 'Street Style Tawa Kulcha', note: 'Soft kulcha toasted on the tawa, street style.' },
+  { id: 'amritsari', name: 'Amritsari Kulcha', note: 'Regular, Masala or Desi Ghee. Base price includes Chana Punjabi or Dal Makhani.' },
+  { id: 'tawa', name: 'Street Style Tawa Kulcha', note: '2 pieces per plate. Masala Dhania or Whole Wheat base.' },
 ]
 export const curries = [
   { id: 'chana', name: 'Chana Punjabi', color: '#8a4a1c' },
@@ -69,19 +70,6 @@ export const meals = {
   'tawa-paneer': 'Creamy, flavourful, and a total crowd-pleaser!',
 }
 
-/** Horizontal "signature plates" reel. */
-export const signatures = [
-  { name: 'Aloo Pyaaz Amritsari Kulcha', tag: 'With Chana Punjabi', text: 'Crisp, flaky layers stuffed with spiced aloo-pyaaz, served with Chana Punjabi and a dollop of makhan.', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
-  { name: 'Street Style Tawa Kulcha', tag: 'With Matra Chatka', text: 'Soft kulcha toasted on the tawa the way Delhi streets do it, paired with tangy Matra Chatka.', img: `${WP}/2026/12/Street-Style-Tawa-Kulcha-with-Matra-Chatka.png` },
-  { name: 'Vada Kulcha', tag: 'Kulcha', text: 'A crunchy vada tucked inside a soft kulcha with chutneys. Street food, Koolchaas style.', img: `${WP}/2026/12/Artboard-1.webp` },
-  { name: 'Bheega Kulcha', tag: 'Kulcha', text: 'Kulcha soaked in hot, spiced chana gravy and finished with onions and coriander.', img: `${WP}/2026/12/Artboard-3.webp` },
-  { name: 'Combo Meals & Thalis', tag: 'Meals', text: 'A full spread on one plate: kulcha, curry, sides and something sweet.', img: `${WP}/2026/12/Artboard-10.webp` },
-  { name: 'Paneer Tikka', tag: 'Tikka', text: 'Smoky, marinated paneer straight from the tandoor.', img: `${WP}/2026/12/Artboard-7.webp` },
-  { name: 'Soya Chaap Tikka', tag: 'Tikka', text: 'Tender soya chaap, char-grilled in our house masala.', img: `${WP}/2026/12/Artboard-9.webp` },
-  { name: 'Chana Papdi Chaat', tag: 'Chaat', text: 'Crisp papdi, chana, curd and chutneys. Sweet, tangy, crunchy.', img: `${WP}/2026/12/Artboard-2.webp` },
-  { name: 'Sweet Lassi', tag: 'Drinks', text: 'Thick, chilled and creamy. The perfect end to a kulcha meal.', img: `${WP}/2026/12/Artboard-13.webp` },
-]
-
 export const stats = [
   { value: 7, suffix: '', label: 'Outlets' },
   { value: 3, suffix: '', label: 'Cities' },
@@ -91,12 +79,12 @@ export const stats = [
 
 /** "India's No. 1 Kulcha Brand": hover a row to see a photo follow the cursor. */
 export const reasons = [
-  { title: '100% Pure Veg', text: 'Every kulcha, curry and chaat. Always has been.', img: `${WP}/2026/07/g2.webp` },
-  { title: 'Maa ke haath ka Kulcha', text: 'Original recipes, unchanged since day one.', img: `${WP}/2026/07/bheegakulcha-horizontal.webp` },
-  { title: 'Open Kitchen Concept', text: 'Nothing to hide. Everything to taste.', img: STOREFRONT },
-  { title: '98.53% Food Safety', text: 'Our audit score from Equinox Labs.', img: `${WP}/2026/07/Vada-Kulcha.webp` },
-  { title: 'Excellent Hygiene Rating', text: 'A kitchen that leaves no room for doubt.', img: `${WP}/2026/07/g3.webp` },
-  { title: 'Swiggy par bhi, Zomato par bhi', text: 'Made fresh, served hot. At the outlet or at your door.', img: `${WP}/2026/07/CHANA-PAPDI-CHAAT.webp` },
+  { title: '100% Pure Veg', text: 'Our whole menu is 100% pure vegetarian.', img: `${WP}/2026/07/g2.webp` },
+  { title: 'Maa ke haath ka Kulcha', text: 'We kept the recipes traditional and the ingredients fresh.', img: `${WP}/2026/07/bheegakulcha-horizontal.webp` },
+  { title: 'Open Kitchen Concept', text: 'The kitchen is open for everyone to see, with no secrets except the ones in our masalas.', img: STOREFRONT },
+  { title: '98.53% Food Safety', text: 'Our Food Safety Audit Score from Equinox Labs.', img: `${WP}/2026/07/Vada-Kulcha.webp` },
+  { title: 'Excellent Hygiene Rating', text: 'Your food comes from a kitchen that leaves no room for doubt.', img: `${WP}/2026/07/g3.webp` },
+  { title: 'Swiggy par bhi, Zomato par bhi', text: 'Same taste since 2018, at our outlets or at your door.', img: `${WP}/2026/07/CHANA-PAPDI-CHAAT.webp` },
 ]
 
 // From the store locator on the current site
@@ -141,13 +129,14 @@ export const footerLinks = [
 // Real dish photos from the current site (transparent cut-outs), used by the featured showcase and the menu grid.
 const CUT = (name) => `${WP}/2026/11/${name}.webp`
 
+// Descriptions from the current home and menu pages; prices from the menu page
 export const featured = [
-  { name: 'Aloo Pyaaz Amritsari Kulcha', word: 'Amritsari', tag: 'With Chana Punjabi', kind: 'Kulcha', color: '#c2581b', img: CUT('Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi'), text: 'Crisp, flaky layers stuffed with spiced aloo-pyaaz, served with Chana Punjabi and a dollop of makhan.' },
-  { name: 'Street Style Tawa Kulcha', word: 'Tawa', tag: 'With Matra Chatka', kind: 'Kulcha', color: '#5f7d2a', img: CUT('Street-Style-Tawa-Kulcha-with-Matra-Chatka'), text: 'Soft kulcha toasted on the tawa, street style, paired with tangy Matra Chatka.' },
-  { name: 'Vada Kulcha', word: 'Vada', tag: 'Street favourite', kind: 'Kulcha', color: '#b0482a', img: CUT('Vada-Kulcha'), text: 'A crunchy vada tucked inside a soft kulcha with chutneys. Street food, Koolchaas style.' },
-  { name: 'Bheega Kulcha', word: 'Bheega', tag: 'Soaked in chana', kind: 'Kulcha', color: '#8f2f1c', img: CUT('Bheega-Kulcha'), text: 'Kulcha soaked in hot, spiced chana gravy and finished with onions and coriander.' },
-  { name: 'Aloo Pyaaz Special Thali', word: 'Thali', tag: 'The full spread', kind: 'Thali', color: '#a8761c', img: CUT('Aloo-Pyaaz-Special-Thali'), text: 'Kulcha, curry, chaat and a chilled lassi. Everything you want, on one plate.' },
-  { name: 'Chocolate Kulcha', word: 'Choco', tag: 'Sweet ending', kind: 'Dessert', color: '#5a3020', img: CUT('chocolate-kulcha-2'), text: 'A warm kulcha loaded with melting chocolate. Dessert, the Koolchaas way.' },
+  { name: 'Aloo Pyaaz Amritsari Kulcha', word: 'Amritsari', tag: 'With Chana Punjabi', kind: 'From ₹129', color: '#c2581b', img: CUT('Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi'), text: 'A little crunch, a little spice, and a whole lot of hearty flavour!' },
+  { name: 'Street Style Tawa Kulcha', word: 'Tawa', tag: 'With Matra Chatka', kind: 'From ₹169', color: '#5f7d2a', img: CUT('Street-Style-Tawa-Kulcha-with-Matra-Chatka'), text: 'Tangy, spicy, and totally addictive!' },
+  { name: 'Aloo Pyaaz Baahubali Kulcha', word: 'Baahubali', tag: 'Newly introduced', kind: 'From ₹349', color: '#a8761c', img: CUT('Aloo-Pyaaz-Baahubali-Kulcha-with-Chana-Punjabi'), text: 'Our giant Kulcha: 3X the size of a regular Amritsari Kulcha, 3X the indulgence.' },
+  { name: 'Bheega Kulcha', word: 'Bheega', tag: 'Bestseller', kind: 'From ₹119', color: '#8f2f1c', img: CUT('Bheega-Kulcha'), text: 'A bestseller from our Quick Bites, on a Masala Dhania or Whole Wheat base.' },
+  { name: 'Aloo Pyaaz Special Thali', word: 'Thali', tag: 'Thali & combo', kind: 'From ₹479', color: '#b0482a', img: CUT('Aloo-Pyaaz-Special-Thali'), text: '2 Aloo Pyaaz Amritsari Kulcha + Chana Punjabi + Dal Makhani / Paneer Makhani + Paneer Tikka (Small) + Sweet Lassi / Shikanji.' },
+  { name: 'Vada Kulcha', word: 'Vada', tag: 'Quick bites', kind: 'From ₹49', color: '#5a3020', img: CUT('Vada-Kulcha'), text: 'Small plate, big flavour. On a Masala Dhania or Whole Wheat base.' },
 ]
 
 // From the menu page on the current site: names, photos, notes and prices (₹, inclusive of taxes)

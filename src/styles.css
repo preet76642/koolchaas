@@ -93,6 +93,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .hero-slot { position: absolute; left: 50%; right: 3%; top: 12%; bottom: 8%; pointer-events: none; }
 /* the travelling kulcha sits above the page but never takes clicks */
 .journey { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+.journey * { pointer-events: none !important; }
 em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.01em; font-size: 1.1em; color: #c2581b; }
 .story-slot { width: 100%; aspect-ratio: 1; }
 .menu-slot { flex: 0 0 clamp(120px, 12vw, 170px); aspect-ratio: 1; margin-left: auto; }
@@ -124,7 +125,9 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text
 .badge { position: absolute; z-index: 2; display: grid; place-content: center; text-align: center; width: clamp(96px, 9vw, 124px); aspect-ratio: 1; border-radius: 50%; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; padding: 0.6rem; animation: float 6s ease-in-out infinite; }
 .badge b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: 0; margin-bottom: 0.15rem; }
 .badge.b1 { left: -4%; top: 8%; background: var(--yellow); color: var(--ink); transform: rotate(-10deg); }
-.badge.b2 { right: -6%; bottom: 10%; background: var(--cream); color: var(--ink); animation-delay: -3s; }
+.price-tag { position: absolute; z-index: 2; right: -4%; bottom: 12%; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1.15rem 0.85rem; border-radius: 16px; background: var(--cream); color: var(--ink); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.5); white-space: nowrap; }
+.price-tag small { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.price-tag b { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1; letter-spacing: 0.01em; }
 @keyframes float { 50% { translate: 0 -10px; } }
 .feat-bar { position: relative; z-index: 2; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-top: 1rem; }
 .feat .label { color: rgba(246, 238, 224, 0.75); }
@@ -266,7 +269,8 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text
 .fr-text { position: relative; padding: clamp(1.6rem, 3vw, 2.4rem); max-width: 72%; }
 .fr-text .label { color: rgba(18, 10, 5, 0.6); }
 .fr-text .label::before { background: var(--ink); }
-.fr-text h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1; margin-bottom: 1.4rem; }
+.fr-text h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1; }
+.fr-sub { margin: 0.8rem 0 1.4rem; max-width: 320px; line-height: 1.55; color: rgba(18, 10, 5, 0.75); }
 .fr-text h3 em.serif { color: var(--brown); }
 .fr-card .kbtn-primary { background: var(--ink); color: var(--yellow); }
 .fr-card:hover .kbtn-primary { background: var(--brown); }
@@ -342,7 +346,7 @@ em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; text
   .badge { width: 84px; }
   .badge b { font-size: 1.15rem; }
   .badge.b1 { left: 0; }
-  .badge.b2 { right: 0; }
+  .price-tag { right: 0; bottom: 4%; padding: 0.6rem 0.9rem; }
   .choices { width: 100%; }
   .curries { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; max-width: 100%; scrollbar-width: none; padding: 0 0.2rem; }
   .curries button { flex-shrink: 0; }
