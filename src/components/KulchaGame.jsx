@@ -109,7 +109,7 @@ export default function KulchaGame() {
       // "+1" pops
       g.pops = g.pops.filter((p) => {
         p.life -= dt * 1.3; p.y -= 60 * dt
-        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = '#e6295c'; ctx.font = '700 28px "Gochi Hand", cursive'; ctx.textAlign = 'center'
+        ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = '#e6295c'; ctx.font = '400 30px Anton, Impact, sans-serif'; ctx.textAlign = 'center'
         ctx.fillText(p.text, p.x, p.y - 40); ctx.globalAlpha = 1
         return p.life > 0
       })
@@ -136,7 +136,7 @@ export default function KulchaGame() {
 
   return (
     <div className={`game-box ${phase}`} ref={wrap}>
-      <canvas ref={canvas} className="game-canvas" data-cursor={phase === 'play' ? 'Swipe!' : undefined} />
+      <canvas ref={canvas} className="game-canvas" />
       <div className="game-hud">
         <span>Score <b>{score}</b></span>
         <span className="lives" aria-label={`${lives} lives left`}>{Array.from({ length: LIVES }, (_, i) => <i key={i} className={i < lives ? 'on' : ''} />)}</span>
@@ -146,13 +146,13 @@ export default function KulchaGame() {
         <div className="game-overlay">
           {phase === 'over' ? (
             <>
-              <p className="script">{score >= best && score > 0 ? 'New best!' : 'Arre, gira diya!'}</p>
+              <p className="game-sub">{score >= best && score > 0 ? 'New best!' : 'Arre, gira diya!'}</p>
               <p className="game-big">{score} kulchas</p>
             </>
           ) : (
             <p className="game-big">Ready?</p>
           )}
-          <button className="btn-yellow" onClick={start}>{phase === 'over' ? 'Play again' : 'Start game'}</button>
+          <button className="kbtn kbtn-primary" onClick={start}>{phase === 'over' ? 'Play again' : 'Start game'}</button>
         </div>
       )}
     </div>

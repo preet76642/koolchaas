@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Lenis from 'lenis'
-import { motion, AnimatePresence, useInView, useMotionValue, useSpring, useScroll, animate } from 'framer-motion'
+import { motion, AnimatePresence, useInView, useMotionValue, useSpring, useScroll, animate, useMotionValueEvent } from 'framer-motion'
 import { nav, LOGO, KULCHA_TOP, email, INSTAGRAM, address, STORES_URL } from '../data'
 
 export const EASE = [0.76, 0, 0.24, 1]
@@ -145,15 +145,9 @@ export function Preloader({ onReady, onDone }) {
       <motion.div className="pre-half top" exit={{ y: '-100%' }} transition={{ duration: 1.1, ease: EASE, delay: 0.15 }} />
       <motion.div className="pre-half bottom" exit={{ y: '100%' }} transition={{ duration: 1.1, ease: EASE, delay: 0.15 }} />
       <motion.div className="pre-content" exit={{ opacity: 0, scale: 1.15 }} transition={{ duration: 0.6, ease: EASE }}>
-        <div className="pre-kulcha" style={{ filter: `saturate(${0.1 + k}) brightness(${1.5 - k * 0.5}) contrast(${0.8 + k * 0.2})`, transform: `rotate(${k * 160}deg) scale(${0.85 + k * 0.15})` }}>
-          <img src={KULCHA_TOP} alt="" />
-          <span className="pre-glow" style={{ opacity: k }} />
-        </div>
-        <div className="pre-copy">
-          <img src={LOGO} alt="Koolchaas" className="pre-logo" />
-          <p>{n < 40 ? 'Kneading the dough' : n < 75 ? 'Into the tandoor' : 'Adding the makhan'}…</p>
-        </div>
-        <span className="pre-num">{String(n).padStart(3, '0')}</span>
+        <div className="pre-kulcha" style={{ transform: `rotate(${k * 120}deg)`, opacity: 0.4 + k * 0.6 }}><img src={KULCHA_TOP} alt="" /></div>
+        <img src={LOGO} alt="Koolchaas" className="pre-logo" />
+        <div className="pre-bar"><span style={{ transform: `scaleX(${k})` }} /></div>
       </motion.div>
     </motion.div>
   )
@@ -168,11 +162,14 @@ function ScrollLine() {
 export function Header() {
   const [open, setOpen] = useState(false)
   const [hover, setHover] = useState(0)
+  const [solid, setSolid] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (v) => setSolid(v > window.innerHeight * 0.85))
   useEffect(() => { if (open) window.__lenis?.stop(); else window.__lenis?.start() }, [open])
   return (
     <>
       <ScrollLine />
-      <motion.header className="site-header" initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.3, ease: SOFT }}>
+      <motion.header className={`site-header ${solid ? 'solid' : ''}`} initial={{ y: -100 }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.3, ease: SOFT }}>
         <button className={`menu-btn ${open ? 'x' : ''}`} onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
           <span className="menu-lines"><i /><i /></span>
           <span className="menu-word">{open ? 'Close' : 'Menu'}</span>

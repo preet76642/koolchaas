@@ -7,7 +7,7 @@ import { Environment, Lightformer, RoundedBox } from '@react-three/drei'
 import { useKulchaTexture, kulchaGeometry, steamTexture, rng, signalReady, useDispose } from './kulcha'
 
 const { damp, lerp } = THREE.MathUtils
-const FLAKES = 48
+const FLAKES = 26
 
 function Flakes() {
   const ref = useRef()

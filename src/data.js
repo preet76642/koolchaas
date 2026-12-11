@@ -21,10 +21,10 @@ export const address = 'Sector 42, Gurugram 122002'
 export const nav = [
   { label: 'Our story', href: '#story', img: `${WP}/2026/07/g2.webp` },
   { label: 'Anatomy', href: '#anatomy', img: KULCHA_TOP },
+  { label: 'Menu', href: '#menu', img: `${WP}/2026/12/Artboard-1.webp` },
   { label: 'Build a meal', href: '#build', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
-  { label: 'Signatures', href: '#menu', img: `${WP}/2026/12/Artboard-1.webp` },
-  { label: 'Stores', href: '#stores', img: STOREFRONT },
-  { label: 'Franchise', href: '#franchise', img: MASCOT },
+  { label: 'Stores', href: '#visit', img: STOREFRONT },
+  { label: 'Franchise', href: '#franchise', img: STOREFRONT },
 ]
 
 export const ribbon = ['100% Pure Veg', 'Maa ke haath ka Kulcha', "India's No. 1 Kulcha Brand", '98.53% Food Safety Audit Score', 'Excellent Hygiene Rating', 'Open Kitchen Concept', 'Swiggy par bhi, Zomato par bhi', 'Same taste since 2018']
