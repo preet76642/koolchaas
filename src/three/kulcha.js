@@ -22,7 +22,7 @@ export function useKulchaTexture() {
 
 /** A flattened, slightly wobbly sphere: a kulcha of radius 1, `puff` tall on top, with a planar photo map. */
 export function kulchaGeometry(puff = 0.14, under = 0.06) {
-  const g = new THREE.SphereGeometry(1, 96, 48)
+  const g = new THREE.SphereGeometry(1, 72, 36)
   const p = g.attributes.position, uv = g.attributes.uv
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i)

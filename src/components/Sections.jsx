@@ -16,7 +16,7 @@ const MealScene = lazy(() => import('../three/MealScene'))
 function Scene3D({ Comp, className, ...props }) {
   const ref = useRef(null)
   const near = useInView(ref, { margin: '300px 0px' })
-  const mounted = useInView(ref, { margin: '400px 0px', once: true })
+  const mounted = useInView(ref, { margin: '1400px 0px', once: true })
   return (
     <div ref={ref} className={className}>
       {mounted && <Suspense fallback={null}><Comp active={near} running={near} {...props} /></Suspense>}
@@ -27,27 +27,28 @@ function Scene3D({ Comp, className, ...props }) {
 /** Small label above a heading. */
 const Label = ({ children }) => <p className="label">{children}</p>
 
-/* ================= Hero ================= */
+/* ================= Hero: headline on the left, the kulcha on the right ================= */
 export function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const wordY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const fade = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0])
   const on = useInView(ref)
   return (
     <section className="hero" ref={ref} id="top">
       <div className="hero-glow" aria-hidden />
-      <motion.h1 className="hero-word" style={{ y: wordY, opacity: fade }} aria-label="Koolchaas: Mera Wala Kulcha">
-        {'KULCHA'.split('').map((l, i) => (
-          <motion.span key={i} aria-hidden initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1.2, ease: SOFT, delay: 0.1 + i * 0.05 }}>{l}</motion.span>
-        ))}
-      </motion.h1>
       <div className="hero-canvas"><Suspense fallback={null}><HeroScene progress={scrollYProgress} running={on} /></Suspense></div>
-      <motion.div className="hero-foot" style={{ opacity: fade }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 1 }}>
-        <p>India's No. 1 kulcha brand.<br />Baked fresh since 2018.</p>
-        <div className="hero-cta">
-          <a href="#menu" className="kbtn kbtn-primary">Explore the menu <Arrow /></a>
-          <a href="#visit" className="kbtn kbtn-line">Find a store</a>
+      <motion.div className="wrap hero-in" style={{ y: textY, opacity: fade }}>
+        <div className="hero-copy">
+          <Label>Mera wala kulcha · Since 2018</Label>
+          <h1 className="hero-h"><Lines delay={0.1} lines={[<span key="k"><em>Kulcha</em> khao,</span>, 'baaki sab', 'bhool jao.']} /></h1>
+          <motion.p className="hero-sub" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.9, ease: SOFT }}>
+            India's No. 1 kulcha brand. Stuffed, layered and baked crisp, served with love at 7 outlets.
+          </motion.p>
+          <motion.div className="hero-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.9, ease: SOFT }}>
+            <a href="#menu" className="kbtn kbtn-primary">Explore the menu <Arrow /></a>
+            <a href="#visit" className="kbtn kbtn-line">Find a store</a>
+          </motion.div>
         </div>
       </motion.div>
     </section>

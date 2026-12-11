@@ -124,7 +124,7 @@ function Plate({ kulcha, curry }) {
 
 export default function MealScene({ kulcha, curry, running = true }) {
   return (
-    <Canvas frameloop={running ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0.4, 7.4], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas frameloop={running ? 'always' : 'demand'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0.4, 7.4], fov: 38 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 6, 4]} intensity={2} color="#ffe6c0" />
       <Environment resolution={128}>

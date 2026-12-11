@@ -12,7 +12,7 @@ const TOUCH = typeof window !== 'undefined' && window.matchMedia('(pointer: coar
 export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.085, anchors: true })
+    const lenis = new Lenis({ lerp: 0.1, anchors: true })
     let id
     const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf) }
     id = requestAnimationFrame(raf)
@@ -136,7 +136,7 @@ export function Preloader({ onReady, onDone }) {
     if (n >= 35 && !readyRef.current) { readyRef.current = true; onReady?.() }
   }, [n, onReady])
   useEffect(() => {
-    const c = animate(0, 100, { duration: 2.6, ease: [0.65, 0, 0.35, 1], onUpdate: (v) => setN(Math.round(v)), onComplete: () => whenStageReady(onDone) })
+    const c = animate(0, 100, { duration: 1.6, ease: [0.65, 0, 0.35, 1], onUpdate: (v) => setN(Math.round(v)), onComplete: () => whenStageReady(onDone) })
     return () => c.stop()
   }, [onDone])
   const k = n / 100

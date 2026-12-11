@@ -1,50 +1,12 @@
-// Hero: a giant kulcha with melting butter, steam and a swirl of coriander and chilli flakes.
+// Hero: a giant kulcha with melting butter, steam and gentle steam.
 // Drag to spin it; scrolling the hero away (`progress` 0..1) tips it up towards you and lifts it out.
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, RoundedBox } from '@react-three/drei'
-import { useKulchaTexture, kulchaGeometry, steamTexture, rng, signalReady, useDispose } from './kulcha'
+import { useKulchaTexture, kulchaGeometry, steamTexture, signalReady, useDispose } from './kulcha'
 
 const { damp, lerp } = THREE.MathUtils
-const FLAKES = 26
-
-function Flakes() {
-  const ref = useRef()
-  const data = useMemo(() => {
-    const r = rng(7)
-    return Array.from({ length: FLAKES }, () => ({
-      rad: 1.25 + r() * 1.3, ang: r() * Math.PI * 2, y: (r() - 0.5) * 0.9, spd: 0.15 + r() * 0.35,
-      rx: r() * 6, ry: r() * 6, s: 0.5 + r() * 0.9, bob: r() * 6,
-    }))
-  }, [])
-  const dummy = useMemo(() => new THREE.Object3D(), [])
-  useEffect(() => {
-    const palette = ['#3f9a34', '#58b246', '#2f7d27', '#c9361f', '#e0a526']
-    const c = new THREE.Color()
-    data.forEach((_, i) => ref.current.setColorAt(i, c.set(palette[i % 5 === 3 ? 3 : i % 7 === 0 ? 4 : i % 3])))
-    ref.current.instanceColor.needsUpdate = true
-  }, [data])
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    data.forEach((d, i) => {
-      const a = d.ang + t * d.spd
-      dummy.position.set(Math.cos(a) * d.rad, d.y + Math.sin(t + d.bob) * 0.12, Math.sin(a) * d.rad)
-      dummy.rotation.set(d.rx + t * 0.8, d.ry + t * 0.6, 0)
-      dummy.scale.setScalar(d.s)
-      dummy.updateMatrix()
-      ref.current.setMatrixAt(i, dummy.matrix)
-    })
-    ref.current.instanceMatrix.needsUpdate = true
-  })
-  return (
-    <instancedMesh ref={ref} args={[null, null, FLAKES]}>
-      <boxGeometry args={[0.07, 0.012, 0.045]} />
-      <meshStandardMaterial roughness={0.5} />
-    </instancedMesh>
-  )
-}
-
 function Steam() {
   const tex = useMemo(() => steamTexture(), [])
   useDispose(tex)
@@ -100,9 +62,10 @@ function Kulcha({ progress }) {
     if (!s.drag) { s.v = damp(s.v, 0.3, 1.2, dt); s.angle += s.v * dt }
     inner.current.rotation.y = s.angle
     const o = outer.current
-    const base = mobile ? 1.05 : 1.45
-    o.scale.setScalar(damp(o.scale.x, base * (1 + p * 0.5), 5, dt))
-    o.position.y = damp(o.position.y, (mobile ? -0.55 : -0.1) + p * 2.2, 5, dt)
+    const base = mobile ? 0.85 : Math.min(1.75, vw * 0.19)
+    o.scale.setScalar(damp(o.scale.x, base * (1 + p * 0.25), 5, dt))
+    o.position.x = mobile ? 0 : vw * 0.2
+    o.position.y = damp(o.position.y, (mobile ? 1.1 : -0.05) + p * 1.6, 5, dt)
     o.rotation.x = damp(o.rotation.x, lerp(0.62, 1.35, p) - state.pointer.y * 0.12, 4, dt)
     o.rotation.z = damp(o.rotation.z, -0.12 + state.pointer.x * 0.1, 4, dt)
     // butter slowly slumps and recovers
@@ -113,18 +76,17 @@ function Kulcha({ progress }) {
     <group ref={outer} scale={0.01}>
       <group ref={inner}>
         <mesh geometry={geo}>
-          <meshPhysicalMaterial map={tex} roughness={0.5} clearcoat={0.4} clearcoatRoughness={0.35} sheen={0.4} sheenColor="#ffd9a0" />
+          <meshPhysicalMaterial map={tex} roughness={0.5} clearcoat={0.4} clearcoatRoughness={0.35} />
         </mesh>
         {/* melting white butter with a glossy puddle */}
         <mesh position={[0.05, 0.152, 0.02]} rotation-x={-Math.PI / 2}>
           <circleGeometry args={[0.36, 48]} />
           <meshPhysicalMaterial color="#ffe9a8" roughness={0.05} clearcoat={1} transparent opacity={0.75} />
         </mesh>
-        <RoundedBox ref={butter} args={[0.36, 0.2, 0.32]} radius={0.06} smoothness={6} position={[0.05, 0.2, 0.02]} rotation-y={0.4}>
-          <meshPhysicalMaterial color="#fff4cf" roughness={0.12} clearcoat={1} transmission={0.15} thickness={0.3} />
+        <RoundedBox ref={butter} args={[0.36, 0.2, 0.32]} radius={0.06} smoothness={4} position={[0.05, 0.2, 0.02]} rotation-y={0.4}>
+          <meshPhysicalMaterial color="#fff4cf" roughness={0.15} clearcoat={1} />
         </RoundedBox>
       </group>
-      <Flakes />
       <group scale={1 / 2.15}><Steam /></group>
     </group>
   )
@@ -132,7 +94,7 @@ function Kulcha({ progress }) {
 
 export default function HeroScene({ progress, running = true }) {
   return (
-    <Canvas frameloop={running ? 'always' : 'never'} dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ alpha: true, antialias: true }} onCreated={signalReady}>
+    <Canvas frameloop={running ? 'always' : 'demand'} dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ alpha: true, antialias: true }} onCreated={signalReady}>
       <ambientLight intensity={0.45} />
       <directionalLight position={[3, 6, 4]} intensity={2.4} color="#ffe2b0" />
       <pointLight position={[-4, -2, 3]} intensity={40} color="#ff6a1a" />

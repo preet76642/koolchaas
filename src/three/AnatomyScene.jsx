@@ -87,7 +87,7 @@ function Layers({ progress }) {
     <group ref={root}>
       <group ref={set(0)}><Masala /></group>
       <group ref={set(1)}>
-        <RoundedBox args={[0.42, 0.22, 0.36]} radius={0.07} smoothness={6} position-y={0.1} rotation-y={0.5}>
+        <RoundedBox args={[0.42, 0.22, 0.36]} radius={0.07} smoothness={4} position-y={0.1} rotation-y={0.5}>
           <meshPhysicalMaterial color="#fff4cf" roughness={0.12} clearcoat={1} />
         </RoundedBox>
         <mesh rotation-x={-Math.PI / 2}><circleGeometry args={[0.42, 48]} /><meshPhysicalMaterial color="#ffe7a0" roughness={0.05} clearcoat={1} /></mesh>
@@ -117,7 +117,7 @@ function Layers({ progress }) {
 
 export default function AnatomyScene({ progress, active = true }) {
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas frameloop={active ? 'always' : 'demand'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 38 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 6, 4]} intensity={2.2} color="#ffe2b0" />
       <pointLight position={[-4, -3, 2]} intensity={30} color="#ff6a1a" />
