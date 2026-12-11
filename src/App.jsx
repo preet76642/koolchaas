@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
-import { Preloader, Header, useSmoothScroll } from './components/Layout'
-import Stage from './components/Stage'
-import { Trust, Story, Meals, ExtrasWheel, Reasons, Franchise, Stores, Gallery, Contact, Footer } from './components/Home'
+import { Preloader, Header, Cursor, useSmoothScroll } from './components/Layout'
+import { Hero, Ribbons, Manifesto, Anatomy, BuildMeal, Signatures, Proof, Stores, Franchise, Feed, Game, Footer } from './components/Sections'
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -18,21 +17,23 @@ export default function App() {
 
   return (
     <>
+      <Cursor />
       <AnimatePresence>{loading && <Preloader onReady={prepare} onDone={done} />}</AnimatePresence>
       {ready && (
         <>
           <Header />
-          <main id="top">
-            <Stage />
-            <Trust />
-            <Story />
-            <Meals />
-            <ExtrasWheel />
-            <Reasons />
-            <Franchise />
+          <main>
+            <Hero />
+            <Ribbons />
+            <Manifesto />
+            <Anatomy />
+            <BuildMeal />
+            <Signatures />
+            <Proof />
             <Stores />
-            <Gallery />
-            <Contact />
+            <Franchise />
+            <Feed />
+            <Game />
           </main>
           <Footer />
         </>
