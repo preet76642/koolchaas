@@ -99,11 +99,24 @@ export const reasons = [
   { title: 'Swiggy par bhi, Zomato par bhi', text: 'Made fresh, served hot. At the outlet or at your door.', img: `${WP}/2026/07/CHANA-PAPDI-CHAAT.webp` },
 ]
 
+// From the store locator on the current site
 export const stores = [
-  { city: 'Delhi', region: 'Delhi-NCR' },
-  { city: 'Gurugram', region: 'Delhi-NCR', note: 'Head office · Sector 42' },
-  { city: 'Rewa', region: 'Madhya Pradesh', note: 'Newest outlet · Atal Park, Civil Lines · 11am to 11pm', isNew: true },
-].map((s) => ({ ...s, map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Koolchaas ${s.city}`)}` }))
+  { city: 'Delhi', name: 'Ambience Mall, Vasant Kunj', address: '3rd Floor, Extended Food Court, Ambience Mall, Vasant Kunj, New Delhi' },
+  { city: 'Delhi', name: 'V3S Mall, Laxmi Nagar', address: 'Food Court, 3rd Floor, V3S Mall, Laxmi Nagar, Delhi' },
+  { city: 'Delhi', name: 'Pacific Mall, NSP', address: 'Food Court (Lower Ground), Pacific Mall, Netaji Subhash Place, Shakurpur, Delhi 110034' },
+  { city: 'Delhi', name: 'Unity One Elegante Mall', address: 'Unity One Elegante Mall, Delhi' },
+  { city: 'Gurugram', name: 'Ambience Mall, Gurugram', address: 'Kiosk No. 11, Food Court, Ambience Mall, Gurugram' },
+  { city: 'Rewa', name: 'Atal Park, Civil Lines', address: 'Ground Floor, Food Court by Vijay Villas, Atal Park, Civil Lines, Rewa, Madhya Pradesh 486001', isNew: true },
+].map((s) => ({ ...s, hours: '11am – 11pm daily', map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Koolchaas ${s.name} ${s.city}`)}` }))
+export const storeCities = ['All', ...new Set(stores.map((s) => s.city))]
+
+export const SWIGGY_LOGO = `${WP}/2026/06/Swiggy-Symbol-300x169.png`
+export const ZOMATO_LOGO = `${WP}/2026/06/Zomato-logo-300x169.png`
+export const MOOD = {
+  thali: `${WP}/2026/07/g2.webp`,
+  kulcha: `${WP}/2026/07/k-l-1.webp`,
+  lassi: `${WP}/2026/07/g6.webp`,
+}
 
 export const varieties = ['Amritsari Kulcha', 'Whole Wheat Amritsari Kulcha', 'Street Style Tawa Kulcha', 'Whole Wheat Street Style Tawa Kulcha', 'Vada Kulcha', 'Bheega Kulcha', 'Garlic Kulcha', 'Chocolate Kulcha']
 

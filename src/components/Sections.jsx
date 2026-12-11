@@ -1,24 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useInView } from 'framer-motion'
 import {
-  anatomy, kulchas, curries, meals, featured, menu, menuTabs, stats, reasons, stores, footerLinks, email, address,
-  STOREFRONT, INSTAGRAM, MENU_URL, FRANCHISE_URL, STORES_URL, ABOUT_URL, SITE,
+  anatomy, kulchas, curries, meals, featured, menu, menuTabs, stats, reasons, stores, storeCities, footerLinks, email, address,
+  STOREFRONT, SWIGGY_LOGO, ZOMATO_LOGO, MASCOT, MOOD, INSTAGRAM, MENU_URL, FRANCHISE_URL, STORES_URL, ABOUT_URL, SITE,
 } from '../data'
 import { Arrow, Lines, Fade, Counter, SOFT } from './Layout'
 import { anatomyStep, layerAt } from '../three/anatomyStep'
 import KulchaGame from './KulchaGame'
 
-const HeroScene = lazy(() => import('../three/HeroScene'))
 const AnatomyScene = lazy(() => import('../three/AnatomyScene'))
 const MealScene = lazy(() => import('../three/MealScene'))
 
 /** Mounts a 3D scene once it nears the viewport and pauses it while off screen. */
-function Scene3D({ Comp, className, ...props }) {
+function Scene3D({ Comp, className, slot, ...props }) {
   const ref = useRef(null)
   const near = useInView(ref, { margin: '300px 0px' })
   const mounted = useInView(ref, { margin: '1400px 0px', once: true })
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} {...(slot ? { 'data-slot': '', 'data-hide': '' } : {})}>
       {mounted && <Suspense fallback={null}><Comp active={near} running={near} {...props} /></Suspense>}
     </div>
   )
@@ -33,11 +32,10 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '25%'])
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0])
-  const on = useInView(ref)
   return (
     <section className="hero" ref={ref} id="top">
       <div className="hero-glow" aria-hidden />
-      <div className="hero-canvas"><Suspense fallback={null}><HeroScene progress={scrollYProgress} running={on} /></Suspense></div>
+      <div className="hero-slot" data-slot aria-hidden />
       <motion.div className="wrap hero-in" style={{ y: textY, opacity: fade }}>
         <div className="hero-copy">
           <Label>Mera wala kulcha · Since 2018</Label>
@@ -60,6 +58,7 @@ export function Intro() {
   return (
     <section className="story" id="story">
       <div className="wrap story-in">
+        <div className="story-slot" data-slot aria-hidden />
         <div className="story-copy">
           <Label>Our story</Label>
           <p>Since 2018, one tawa and one belief: a kulcha should be flavourful, and made in a kitchen you can trust.</p>
@@ -94,7 +93,7 @@ export function Anatomy() {
   return (
     <section className="anatomy" id="anatomy" ref={ref}>
       <div className="anatomy-sticky">
-        <Scene3D Comp={AnatomyScene} progress={scrollYProgress} className="anatomy-canvas" />
+        <Scene3D Comp={AnatomyScene} progress={scrollYProgress} className="anatomy-canvas" slot />
         <div className="anatomy-panel">
           <Label>Anatomy of a kulcha</Label>
           <h2 className="h2">What makes it Koolchaas?</h2>
@@ -137,7 +136,7 @@ export function Featured() {
           <motion.span key={dish.word} initial={{ y: '40%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-40%', opacity: 0 }} transition={{ duration: 0.8, ease: SOFT }}>{dish.word}</motion.span>
         </AnimatePresence>
       </div>
-      <div className="feat-stage">
+      <div className="feat-stage" data-slot data-hide>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.img key={dish.img} src={dish.img} alt={`${dish.name}, ${dish.tag.toLowerCase()}`} className="feat-img" custom={dir}
             variants={{
@@ -188,8 +187,9 @@ export function Menu() {
         <div className="sec-head">
           <div>
             <Label>Our menu</Label>
-            <h2 className="h2"><Lines lines={['Pick your plate']} /></h2>
+            <h2 className="h2"><Lines lines={[<span key="p">Pick your <em className="serif">plate</em></span>]} /></h2>
           </div>
+          <div className="menu-slot" data-slot aria-hidden />
           <a href={MENU_URL} target="_blank" rel="noreferrer" className="link">Full menu with prices <Arrow /></a>
         </div>
         <div className="tabs" role="tablist" aria-label="Menu categories">
@@ -234,7 +234,7 @@ export function BuildMeal() {
           <Label>Build your meal</Label>
           <h2 className="h2"><Lines lines={['Make it yours']} /></h2>
         </div>
-        <Scene3D Comp={MealScene} kulcha={k} curry={c} className="build-canvas" />
+        <Scene3D Comp={MealScene} kulcha={k} curry={c} className="build-canvas" slot />
         <div className="choices">
           <div className="seg" role="group" aria-label="Kulcha">
             {kulchas.map((x) => (
@@ -263,26 +263,41 @@ export function BuildMeal() {
   )
 }
 
-/* ================= Trust ================= */
+/* ================= Why: the kulcha and lassi centre stage, reasons around them ================= */
+const RING = 'Made fresh · Served hot · Always · 100% pure veg · Since 2018 · '
+function WhyItem({ r, i }) {
+  return (
+    <Fade delay={(i % 3) * 0.1} y={24}>
+      <div className="why-item">
+        <span className="why-n">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </div>
+      </div>
+    </Fade>
+  )
+}
 export function Trust() {
   return (
-    <section className="trust" id="trust">
+    <section className="why" id="trust">
+      <div className="why-glow" aria-hidden />
       <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <Label>Why Koolchaas</Label>
-            <h2 className="h2"><Lines lines={['Made fresh. Served hot.', 'Always.']} /></h2>
-          </div>
+        <div className="why-head">
+          <Label>Why Koolchaas</Label>
+          <h2 className="h2"><Lines lines={['Made fresh. Served hot.', <em key="a" className="serif">Always.</em>]} /></h2>
         </div>
-        <div className="trust-grid">
-          {reasons.map((r, i) => (
-            <Fade key={r.title} delay={(i % 3) * 0.08} y={24}>
-              <div className="trust-item">
-                <h3>{r.title}</h3>
-                <p>{r.text}</p>
-              </div>
-            </Fade>
-          ))}
+        <div className="why-grid">
+          <div className="why-col l">{reasons.slice(0, 3).map((r, i) => <WhyItem key={r.title} r={r} i={i} />)}</div>
+          <div className="why-stage">
+            <svg className="why-ring" viewBox="0 0 400 400" aria-hidden>
+              <defs><path id="why-ring" d="M200,200 m-176,0 a176,176 0 1,1 352,0 a176,176 0 1,1 -352,0" /></defs>
+              <circle cx="200" cy="200" r="150" />
+              <text><textPath href="#why-ring" textLength="1100">{RING.toUpperCase()}</textPath></text>
+            </svg>
+            <div className="why-slot" data-slot data-lassi aria-hidden />
+          </div>
+          <div className="why-col r">{reasons.slice(3).map((r, i) => <WhyItem key={r.title} r={r} i={i + 3} />)}</div>
         </div>
       </div>
     </section>
@@ -301,41 +316,79 @@ export function Game() {
           </div>
           <p className="sec-note">Swipe or click the flying kulchas before they drop.</p>
         </div>
-        <KulchaGame />
+        <div data-slot data-hide><KulchaGame /></div>
       </div>
     </section>
   )
 }
 
-/* ================= Visit + franchise ================= */
+/* ================= Visit: real stores, delivery and franchise ================= */
 export function Visit() {
+  const [city, setCity] = useState('All')
+  const list = stores.filter((s) => city === 'All' || s.city === city)
   return (
     <section className="visit" id="visit">
-      <div className="wrap visit-grid">
-        <div id="stores">
+      <div className="wrap">
+        <div className="visit-head">
           <Label>Visit us</Label>
-          <h2 className="h2"><Lines lines={['Find a Koolchaas']} /></h2>
-          <ul className="stores">
-            {stores.map((s) => (
-              <li key={s.city}>
-                <a href={s.map} target="_blank" rel="noreferrer">
-                  <span className="city">{s.city}</span>
-                  <span className="meta">{s.note || s.region}</span>
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={STORES_URL} target="_blank" rel="noreferrer" className="link">All 7 outlets <Arrow /></a>
+          <h2 className="h2"><Lines lines={[<span key="f">Find a <em className="serif">Koolchaas</em></span>, 'near you']} /></h2>
+          <p>{stores.length} outlets across Delhi, Gurugram and Rewa. Open 11am to 11pm, every day.</p>
         </div>
-        <a href={FRANCHISE_URL} target="_blank" rel="noreferrer" className="fr-card" id="franchise">
-          <img src={STOREFRONT} alt="A Koolchaas outlet" loading="lazy" />
-          <div className="fr-text">
-            <Label>Franchise</Label>
-            <h3>Bring Koolchaas to your city.</h3>
-            <span className="kbtn kbtn-primary">Partner with us <Arrow /></span>
+        <div className="visit-grid">
+          <Fade className="visit-photo" y={40}>
+            <div className="visit-slot" data-slot data-hide aria-hidden />
+            <img src={MOOD.thali} alt="An Amritsari kulcha thali with chana and onions on a wooden table" loading="lazy" />
+            <span className="open-pill"><i /> Open now · 11am to 11pm</span>
+          </Fade>
+          <div className="visit-list" id="stores">
+            <div className="tabs city-tabs" role="tablist" aria-label="Filter stores by city">
+              {storeCities.map((c) => (
+                <button key={c} role="tab" aria-selected={c === city} className={c === city ? 'on' : ''} onClick={() => setCity(c)}>
+                  {c === city && <motion.span layoutId="city" className="tab-bg" transition={{ type: 'spring', stiffness: 400, damping: 36 }} />}
+                  <span>{c}</span>
+                </button>
+              ))}
+            </div>
+            <ul className="stores">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {list.map((s, i) => (
+                  <motion.li key={s.name} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.45, ease: SOFT, delay: i * 0.04 }}>
+                    <a href={s.map} target="_blank" rel="noreferrer">
+                      <span className="st-city">{s.city}{s.isNew && <b>New</b>}</span>
+                      <span className="st-name">{s.name}</span>
+                      <span className="st-addr">{s.address}</span>
+                      <span className="st-go">Directions <Arrow /></span>
+                    </a>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </ul>
+            <a href={STORES_URL} target="_blank" rel="noreferrer" className="link">Open the store locator <Arrow /></a>
           </div>
-        </a>
+        </div>
+        <div className="visit-cards">
+          <div className="deliver">
+            <div className="deliver-text">
+              <Label>Home delivery</Label>
+              <h3>Bahar jaane ka mann nahi? <em className="serif">Koi baat nahi.</em></h3>
+              <p>Your kulcha comes to you, just as hot and fresh as at our outlets. Open your favourite app, order, and chillax.</p>
+              <div className="apps">
+                <span><img src={SWIGGY_LOGO} alt="Swiggy" loading="lazy" /></span>
+                <span><img src={ZOMATO_LOGO} alt="Zomato" loading="lazy" /></span>
+              </div>
+            </div>
+            <div className="deliver-slot" data-slot data-lassi aria-hidden />
+          </div>
+          <a href={FRANCHISE_URL} target="_blank" rel="noreferrer" className="fr-card" id="franchise">
+            <img className="fr-bg" src={STOREFRONT} alt="" loading="lazy" />
+            <img className="fr-mascot" src={MASCOT} alt="The Koolchaas mascot holding a kulcha" loading="lazy" />
+            <div className="fr-text">
+              <Label>Franchise</Label>
+              <h3>Bring Koolchaas to <em className="serif">your city.</em></h3>
+              <span className="kbtn kbtn-primary">Partner with us <Arrow /></span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
   )
@@ -348,7 +401,8 @@ export function Footer() {
     <footer className="footer" id="contact">
       <div className="wrap">
         <div className="foot-top">
-          <h2 className="foot-h"><Lines lines={['Bhookh lagi hai?']} /></h2>
+          <h2 className="foot-h"><Lines lines={[<span key="b">Bhookh lagi <em className="serif">hai?</em></span>]} /></h2>
+          <div className="foot-slot" data-slot data-lassi aria-hidden />
           <a href={STORES_URL} target="_blank" rel="noreferrer" className="kbtn kbtn-primary">Find a store <Arrow /></a>
         </div>
         <div className="foot-cols">

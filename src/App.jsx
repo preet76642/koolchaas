@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Preloader, Header, useSmoothScroll } from './components/Layout'
 import { Hero, Featured, Intro, Menu, Anatomy, BuildMeal, Trust, Game, Visit, Footer } from './components/Sections'
+
+const JourneyScene = lazy(() => import('./three/JourneyScene'))
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -21,6 +23,7 @@ export default function App() {
       {ready && (
         <>
           <Header />
+          <div className="journey" aria-hidden><Suspense fallback={null}><JourneyScene /></Suspense></div>
           <main>
             <Hero />
             <Featured />
