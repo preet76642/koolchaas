@@ -11,7 +11,7 @@ export const STORES_URL = `${SITE}/store-locator/`
 export const ABOUT_URL = `${SITE}/about-us/`
 export const LOGO = `${WP}/2026/06/koolchaas-logo-WHT.webp`
 export const MASCOT = `${WP}/2026/12/2.png`
-export const KULCHA_TOP = `${WP}/2026/07/Koolchaas_10801080_1.png`
+export const KULCHA_TOP = "/kulcha.png"
 export const STOREFRONT = `${WP}/2026/12/Koolchaas-1024-x-702-Banner.png`
 export const STORE_MAP = `${WP}/2026/11/Koolchaas-1024-x-702-Map.gif`
 export const INSTAGRAM = 'https://www.instagram.com/koolchaas01/'
@@ -22,7 +22,7 @@ export const nav = [
   { label: 'Our story', href: '#story', img: `${WP}/2026/07/g2.webp` },
   { label: 'Anatomy', href: '#anatomy', img: KULCHA_TOP },
   { label: 'Build a meal', href: '#build', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
-  { label: 'Signatures', href: '#signatures', img: `${WP}/2026/12/Artboard-1.webp` },
+  { label: 'Signatures', href: '#menu', img: `${WP}/2026/12/Artboard-1.webp` },
   { label: 'Stores', href: '#stores', img: STOREFRONT },
   { label: 'Franchise', href: '#franchise', img: MASCOT },
 ]
@@ -71,15 +71,15 @@ export const meals = {
 
 /** Horizontal "signature plates" reel. */
 export const signatures = [
-  { name: 'Aloo Pyaaz Amritsari Kulcha', tag: 'With Chana Punjabi', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
-  { name: 'Street Style Tawa Kulcha', tag: 'With Matra Chatka', img: `${WP}/2026/12/Street-Style-Tawa-Kulcha-with-Matra-Chatka.png` },
-  { name: 'Vada Kulcha', tag: 'Kulcha', img: `${WP}/2026/12/Artboard-1.webp` },
-  { name: 'Bheega Kulcha', tag: 'Kulcha', img: `${WP}/2026/12/Artboard-3.webp` },
-  { name: 'Combo Meals & Thalis', tag: 'Meals', img: `${WP}/2026/12/Artboard-10.webp` },
-  { name: 'Paneer Tikka', tag: 'Tikka', img: `${WP}/2026/12/Artboard-7.webp` },
-  { name: 'Soya Chaap Tikka', tag: 'Tikka', img: `${WP}/2026/12/Artboard-9.webp` },
-  { name: 'Chana Papdi Chaat', tag: 'Chaat', img: `${WP}/2026/12/Artboard-2.webp` },
-  { name: 'Sweet Lassi', tag: 'Drinks', img: `${WP}/2026/12/Artboard-13.webp` },
+  { name: 'Aloo Pyaaz Amritsari Kulcha', tag: 'With Chana Punjabi', text: 'Crisp, flaky layers stuffed with spiced aloo-pyaaz, served with Chana Punjabi and a dollop of makhan.', img: `${WP}/2026/12/Aloo-Pyaaz-Amritsari-Kulcha-with-Chana-Punjabi.png` },
+  { name: 'Street Style Tawa Kulcha', tag: 'With Matra Chatka', text: 'Soft kulcha toasted on the tawa the way Delhi streets do it, paired with tangy Matra Chatka.', img: `${WP}/2026/12/Street-Style-Tawa-Kulcha-with-Matra-Chatka.png` },
+  { name: 'Vada Kulcha', tag: 'Kulcha', text: 'A crunchy vada tucked inside a soft kulcha with chutneys. Street food, Koolchaas style.', img: `${WP}/2026/12/Artboard-1.webp` },
+  { name: 'Bheega Kulcha', tag: 'Kulcha', text: 'Kulcha soaked in hot, spiced chana gravy and finished with onions and coriander.', img: `${WP}/2026/12/Artboard-3.webp` },
+  { name: 'Combo Meals & Thalis', tag: 'Meals', text: 'A full spread on one plate: kulcha, curry, sides and something sweet.', img: `${WP}/2026/12/Artboard-10.webp` },
+  { name: 'Paneer Tikka', tag: 'Tikka', text: 'Smoky, marinated paneer straight from the tandoor.', img: `${WP}/2026/12/Artboard-7.webp` },
+  { name: 'Soya Chaap Tikka', tag: 'Tikka', text: 'Tender soya chaap, char-grilled in our house masala.', img: `${WP}/2026/12/Artboard-9.webp` },
+  { name: 'Chana Papdi Chaat', tag: 'Chaat', text: 'Crisp papdi, chana, curd and chutneys. Sweet, tangy, crunchy.', img: `${WP}/2026/12/Artboard-2.webp` },
+  { name: 'Sweet Lassi', tag: 'Drinks', text: 'Thick, chilled and creamy. The perfect end to a kulcha meal.', img: `${WP}/2026/12/Artboard-13.webp` },
 ]
 
 export const stats = [

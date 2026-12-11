@@ -7,7 +7,7 @@ import { Environment, Lightformer, RoundedBox } from '@react-three/drei'
 import { useKulchaTexture, kulchaGeometry, steamTexture, rng, signalReady, useDispose } from './kulcha'
 
 const { damp, lerp } = THREE.MathUtils
-const FLAKES = 150
+const FLAKES = 48
 
 function Flakes() {
   const ref = useRef()
@@ -132,11 +132,11 @@ function Kulcha({ progress }) {
 
 export default function HeroScene({ progress, running = true }) {
   return (
-    <Canvas frameloop={running ? 'always' : 'never'} dpr={[1, 1.75]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ alpha: true, antialias: true }} onCreated={signalReady}>
+    <Canvas frameloop={running ? 'always' : 'never'} dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 35 }} gl={{ alpha: true, antialias: true }} onCreated={signalReady}>
       <ambientLight intensity={0.45} />
       <directionalLight position={[3, 6, 4]} intensity={2.4} color="#ffe2b0" />
       <pointLight position={[-4, -2, 3]} intensity={40} color="#ff6a1a" />
-      <Environment resolution={256}>
+      <Environment resolution={128}>
         <Lightformer form="rect" intensity={3} color="#ffe6c0" position={[0, 5, 5]} scale={[10, 3, 1]} />
         <Lightformer form="ring" intensity={3} color="#ff7a1a" position={[0, -3, -4]} scale={6} />
         <Lightformer form="rect" intensity={1.5} position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 2, 1]} />

@@ -63,8 +63,8 @@ function Layers({ progress }) {
   const dough = useMemo(() => doughTex(), [])
   useDispose(top, stuff, dough)
   const vw = useThree((s) => s.viewport.width)
-  const fit = vw < 6 ? vw * 0.32 : Math.min(1.55, vw * 0.13)
-  const shift = vw < 6 ? 0 : -vw * 0.05
+  const fit = vw < 6 ? vw * 0.3 : Math.min(1.4, vw * 0.18)
+  const shift = 0
 
   useFrame((state, dt) => {
     const { spread, active } = anatomyStep(progress.get())
@@ -73,7 +73,7 @@ function Layers({ progress }) {
     r.rotation.y += dt * 0.18
     r.scale.setScalar(fit)
     r.position.x = shift
-    r.position.y = vw < 6 ? 0.35 : 0
+    r.position.y = 0
     layers.current.forEach((l, i) => {
       l.position.y = damp(l.position.y, lerp(COMPACT[i], EXPLODED[i] * 0.85, spread), 6, dt)
       l.scale.setScalar(damp(l.scale.x, active === i ? 1.1 : 1, 6, dt))
@@ -117,11 +117,11 @@ function Layers({ progress }) {
 
 export default function AnatomyScene({ progress, active = true }) {
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.75]} camera={{ position: [0, 0, 8], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas frameloop={active ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 38 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 6, 4]} intensity={2.2} color="#ffe2b0" />
       <pointLight position={[-4, -3, 2]} intensity={30} color="#ff6a1a" />
-      <Environment resolution={256}>
+      <Environment resolution={128}>
         <Lightformer form="rect" intensity={3} color="#ffe6c0" position={[0, 5, 5]} scale={[10, 3, 1]} />
         <Lightformer form="ring" intensity={2.5} color="#ff7a1a" position={[0, -3, -4]} scale={6} />
       </Environment>

@@ -124,16 +124,16 @@ function Plate({ kulcha, curry }) {
 
 export default function MealScene({ kulcha, curry, running = true }) {
   return (
-    <Canvas frameloop={running ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.75]} camera={{ position: [0, 0.4, 7.4], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas frameloop={running ? 'always' : 'never'} eventSource={document.documentElement} eventPrefix="client" dpr={[1, 1.5]} camera={{ position: [0, 0.4, 7.4], fov: 38 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 6, 4]} intensity={2} color="#ffe6c0" />
-      <Environment resolution={256}>
+      <Environment resolution={128}>
         <Lightformer form="rect" intensity={3} position={[0, 5, 5]} scale={[10, 3, 1]} />
         <Lightformer form="rect" intensity={2} position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[8, 2, 1]} />
         <Lightformer form="ring" color="#ffb347" intensity={2.5} position={[4, -2, -4]} scale={4} />
       </Environment>
       <Plate kulcha={kulcha} curry={curry} />
-      <ContactShadows position={[0, -1.7, 0]} opacity={0.35} scale={10} blur={2.6} far={4} />
+      <ContactShadows frames={1} position={[0, -1.7, 0]} opacity={0.4} scale={10} blur={2.6} far={4} resolution={256} />
     </Canvas>
   )
 }

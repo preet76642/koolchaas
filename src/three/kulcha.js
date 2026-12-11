@@ -1,21 +1,23 @@
 // Shared 3D pieces: the kulcha photo texture, a puffy kulcha mesh shape, painted textures and the warm studio light.
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { KULCHA_TOP } from '../data'
 
-const cache = {}
-function kulchaTexture() {
-  if (!cache.tex) {
-    const t = new THREE.TextureLoader().load(KULCHA_TOP)
-    t.colorSpace = THREE.SRGBColorSpace
-    t.anisotropy = 8
-    cache.tex = t
-  }
-  return cache.tex
-}
-/** The brand's top-down kulcha photo, loaded once and shared by every scene. */
+/** The brand's top-down kulcha photo. Each canvas gets its own copy (textures shared between WebGL
+ *  contexts can come out black), and the scene redraws once the image is in. */
 export function useKulchaTexture() {
-  return useMemo(() => kulchaTexture(), [])
+  const invalidate = useThree((s) => s.invalidate)
+  const maxAniso = useThree((s) => s.gl.capabilities.getMaxAnisotropy())
+  const [, setReady] = useState(false)
+  const tex = useMemo(() => {
+    const t = new THREE.TextureLoader().load(KULCHA_TOP, () => { setReady(true); invalidate() })
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = Math.min(8, maxAniso)
+    return t
+  }, [invalidate, maxAniso])
+  useEffect(() => () => tex.dispose(), [tex])
+  return tex
 }
 
 /** A flattened, slightly wobbly sphere: a kulcha of radius 1, `puff` tall on top, with a planar photo map. */

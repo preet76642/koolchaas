@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValue, useMotionValueEvent, useInView, useSpring, useVelocity } from 'framer-motion'
 import {
   ribbon, manifesto, manifestoHighlights, anatomy, kulchas, curries, meals, signatures, stats, reasons, stores, gallery,
@@ -6,7 +6,7 @@ import {
   STORES_URL, ABOUT_URL, SITE,
 } from '../data'
 import { Arrow, Lines, Fade, Counter, Magnetic, SOFT, EASE } from './Layout'
-import { anatomyStep } from '../three/anatomyStep'
+import { anatomyStep, layerAt } from '../three/anatomyStep'
 import KulchaGame from './KulchaGame'
 
 const HeroScene = lazy(() => import('../three/HeroScene'))
@@ -58,142 +58,130 @@ function Stamp({ text, children, className = '' }) {
 export function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const wordY = useTransform(scrollYProgress, [0, 1], ['0%', '45%'])
-  const wordScale = useTransform(scrollYProgress, [0, 1], [1, 1.25])
-  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const wordY = useTransform(scrollYProgress, [0, 1], ['0%', '40%'])
+  const fade = useTransform(scrollYProgress, [0, 0.55], [1, 0])
   const canvasRef = useRef(null)
   const heroOn = useInView(canvasRef)
   return (
     <section className="hero" ref={ref} id="top">
       <div className="rays" aria-hidden />
       <div className="hero-vignette" aria-hidden />
-      <motion.h1 className="hero-word" style={{ y: wordY, scale: wordScale, opacity: fade }} aria-label="Kulcha khao, baaki sab bhool jao">
+      <motion.h1 className="hero-word" style={{ y: wordY, opacity: fade }} aria-label="Kulcha khao, baaki sab bhool jao">
         {'KULCHA'.split('').map((l, i) => (
-          <motion.span key={i} aria-hidden initial={{ y: '-120%', rotate: -12 + i * 5 }} animate={{ y: 0, rotate: 0 }} transition={{ type: 'spring', stiffness: 140, damping: 13, delay: 0.25 + i * 0.07 }}>{l}</motion.span>
+          <motion.span key={i} aria-hidden initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.15 + i * 0.06 }}>{l}</motion.span>
         ))}
       </motion.h1>
       <div className="hero-canvas" ref={canvasRef}><Suspense fallback={null}><HeroScene progress={scrollYProgress} running={heroOn} /></Suspense></div>
-      <motion.p className="hero-script" style={{ opacity: fade }} initial={{ opacity: 0, scale: 0.6, rotate: -14 }} animate={{ opacity: 1, scale: 1, rotate: -6 }} transition={{ delay: 1, type: 'spring', stiffness: 160, damping: 12 }}>
+      <motion.p className="hero-script" style={{ opacity: fade }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.9, ease: SOFT }}>
         khao, baaki sab bhool jao!
       </motion.p>
-      <motion.div className="hero-sticker-wrap" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 1.3, type: 'spring', stiffness: 180, damping: 11 }}>
-        <Sticker>100%<br />Pure Veg</Sticker>
-      </motion.div>
-      <motion.div className="hero-foot" style={{ opacity: fade }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8, ease: SOFT }}>
-        <div className="hero-meta">
-          <span>India's No. 1 Kulcha Brand</span>
-          <span>Since 2018 · 7 outlets · 3 cities</span>
-        </div>
+      <motion.div className="hero-foot" style={{ opacity: fade }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.9, ease: SOFT }}>
+        <p className="hero-meta">India's No. 1 Kulcha Brand<span>Since 2018 · 100% pure veg</span></p>
         <div className="hero-cta">
           <Magnetic><a href="#build" className="btn-yellow">Build your meal <Arrow /></a></Magnetic>
-          <Magnetic><a href={STORES_URL} target="_blank" rel="noreferrer" className="btn-ghost">Find a store</a></Magnetic>
+          <Magnetic><a href="#menu" className="btn-ghost">See the menu</a></Magnetic>
         </div>
-        <a href="#story" className="hero-scroll">Scroll for the good part <span>↓</span></a>
+        <a href="#story" className="hero-scroll" aria-label="Scroll down"><span /></a>
       </motion.div>
-      <span className="drag-hint" aria-hidden>← Drag to spin →</span>
     </section>
   )
 }
 
-/* ================= Ribbons ================= */
-function Ribbon({ items, reverse, className }) {
-  return (
-    <div className={`ribbon ${className}`}>
-      <div className={`ribbon-track ${reverse ? 'rev' : ''}`}>
-        {[0, 1].map((k) => (
-          <span key={k} className="ribbon-set" aria-hidden={k === 1}>
-            {[...items, ...items].map((t, i) => <span key={i} className="ribbon-item">{t}<i>✺</i></span>)}
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
+/* ================= Ribbon ================= */
 export function Ribbons() {
   return (
     <section className="ribbons" aria-label="Why people love Koolchaas">
-      <Ribbon items={ribbon} className="r-yellow" />
-      <Ribbon items={varieties} reverse className="r-red" />
+      <div className="ribbon">
+        <div className="ribbon-track">
+          {[0, 1].map((k) => (
+            <span key={k} className="ribbon-set" aria-hidden={k === 1}>
+              {[...ribbon, ...ribbon].map((t, i) => <span key={i} className="ribbon-item">{t}<i>✺</i></span>)}
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   )
 }
 
-/* ================= Manifesto: words light up as you read ================= */
+/* ================= Story: words light up as you read, next to the hero dish ================= */
 function Word({ w, i, n, progress, hl }) {
-  const opacity = useTransform(progress, [i / n, (i + 1) / n], [0.14, 1])
+  const opacity = useTransform(progress, [i / n, (i + 1) / n], [0.16, 1])
   return <motion.span className={hl ? 'hl' : ''} style={{ opacity }}>{w} </motion.span>
 }
 export function Manifesto() {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 55%'] })
-  const { scrollYProgress: pass } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y1 = useTransform(pass, [0, 1], [120, -160])
-  const y2 = useTransform(pass, [0, 1], [-40, 120])
+  const photo = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
+  const { scrollYProgress: pass } = useScroll({ target: photo, offset: ['start end', 'end start'] })
+  const imgY = useTransform(pass, [0, 1], ['-8%', '8%'])
+  const cardRot = useTransform(pass, [0, 1], [4, -3])
   const words = manifesto.split(' ')
   return (
     <section className="manifesto" id="story">
-      <div className="wrap">
-        <p className="eyebrow-tag"><span>01</span> Our story</p>
-        <p className="manifesto-text" ref={ref}>
-          {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} progress={scrollYProgress} hl={manifestoHighlights.includes(w)} />)}
-        </p>
-        <div className="manifesto-foot">
-          <Fade><p className="script">Come. Taste. Celebrate.</p></Fade>
-          <Fade delay={0.1}><Magnetic><a href={ABOUT_URL} target="_blank" rel="noreferrer" className="btn-dark">The full story <Arrow /></a></Magnetic></Fade>
+      <div className="wrap story-grid">
+        <div>
+          <p className="eyebrow-tag"><span>01</span> Our story</p>
+          <p className="manifesto-text" ref={ref}>
+            {words.map((w, i) => <Word key={i} w={w} i={i} n={words.length} progress={scrollYProgress} hl={manifestoHighlights.includes(w)} />)}
+          </p>
+          <div className="manifesto-foot">
+            <Magnetic><a href={ABOUT_URL} target="_blank" rel="noreferrer" className="btn-dark">The full story <Arrow /></a></Magnetic>
+            <p className="script">Come. Taste. Celebrate.</p>
+          </div>
         </div>
+        <motion.figure className="story-photo" ref={photo} style={{ rotate: cardRot }}>
+          <div className="story-img"><motion.img src={signatures[0].img} alt={`${signatures[0].name} ${signatures[0].tag.toLowerCase()}`} style={{ y: imgY }} loading="lazy" /></div>
+          <figcaption><b>{signatures[0].name}</b>{signatures[0].tag}</figcaption>
+          <Stamp text="PURE VEG ✺ SINCE 2018 ✺ PURE VEG ✺ SINCE 2018 ✺ " className="s1"><b>100%</b>veg</Stamp>
+        </motion.figure>
       </div>
-      <motion.div className="m-badge b1" style={{ y: y1 }}><Stamp text="PURE VEG ✺ PURE VEG ✺ PURE VEG ✺ " className="s1"><b>100%</b>veg</Stamp></motion.div>
-      <motion.div className="m-badge b2" style={{ y: y2 }}><Stamp text="SINCE 2018 ✺ SAME TASTE ✺ SINCE 2018 ✺ " className="s2"><b>2018</b>est.</Stamp></motion.div>
     </section>
   )
 }
 
-/* ================= Anatomy: exploded kulcha, pinned ================= */
+/* ================= Anatomy: the kulcha comes apart; every layer listed, the current one opened ================= */
 export function Anatomy() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const [active, setActive] = useState(-1)
   useMotionValueEvent(scrollYProgress, 'change', (v) => setActive(anatomyStep(v).active))
-  const layer = anatomy[active]
+  // jump to the middle of a layer's stretch of scroll
+  const go = (i) => {
+    const el = ref.current
+    const top = el.getBoundingClientRect().top + window.scrollY
+    const target = top + layerAt(i) * (el.offsetHeight - window.innerHeight)
+    if (window.__lenis) window.__lenis.scrollTo(target, { duration: 1.2 })
+    else window.scrollTo({ top: target, behavior: 'smooth' })
+  }
   return (
     <section className="anatomy" id="anatomy" ref={ref}>
       <div className="anatomy-sticky">
-        <div className="rays dim" aria-hidden />
-        <div className="anatomy-word" aria-hidden>
-          <AnimatePresence mode="popLayout">
-            <motion.span key={layer ? layer.word : 'intro'} initial={{ y: '100%', opacity: 0, skewY: 8 }} animate={{ y: 0, opacity: 1, skewY: 0 }} exit={{ y: '-100%', opacity: 0, skewY: -8 }} transition={{ duration: 0.7, ease: SOFT }}>
-              {layer ? layer.word : 'Anatomy.'}
-            </motion.span>
-          </AnimatePresence>
-        </div>
+        <div className="anatomy-glow" aria-hidden />
         <Scene3D Comp={AnatomyScene} progress={scrollYProgress} className="anatomy-canvas" />
-        <div className="anatomy-side">
-          <AnimatePresence mode="wait">
-            <motion.div key={active} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.45, ease: SOFT }}>
-              {layer ? (
-                <>
-                  <span className="pill-tag">#{String(active + 1).padStart(2, '0')} layer</span>
-                  <h3>{layer.name}</h3>
-                  <p>{layer.text}</p>
-                </>
-              ) : (
-                <>
-                  <span className="pill-tag">Anatomy of a kulcha</span>
-                  <h3>What makes it Koolchaas?</h3>
-                  <p>Five layers, zero shortcuts. Keep scrolling and we'll pull one apart for you.</p>
-                </>
-              )}
-            </motion.div>
-          </AnimatePresence>
+        <div className="anatomy-panel">
+          <p className="eyebrow-tag light"><span>02</span> Anatomy of a kulcha</p>
+          <h2 className="anatomy-h">What makes it <em>Koolchaas?</em></h2>
+          <p className="anatomy-intro">Five layers, zero shortcuts.</p>
+          <ol className="layer-list">
+            {anatomy.map((a, i) => (
+              <li key={a.name} className={i === active ? 'on' : i < active ? 'done' : ''}>
+                <button onClick={() => go(i)} aria-current={i === active}>
+                  <span className="layer-n">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="layer-name">{a.name}</span>
+                </button>
+                <div className="layer-body"><p>{a.text}</p></div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="anatomy-dots" aria-hidden>{anatomy.map((a, i) => <span key={a.word} className={i === active ? 'on' : i < active ? 'done' : ''} />)}</div>
-        <div className="anatomy-foot"><span className="eyebrow-tag light"><span>02</span> Anatomy</span><span>Scroll to pull it apart</span></div>
+        <span className="anatomy-hint" aria-hidden>{active < 0 ? 'Scroll to pull it apart' : 'Tap a layer to jump to it'}</span>
       </div>
     </section>
   )
 }
 
-/* ================= Build your meal ================= */
+/* ================= Build your meal: the thali takes centre stage ================= */
 export function BuildMeal() {
   const [k, setK] = useState('amritsari')
   const [c, setC] = useState('paneer')
@@ -204,33 +192,41 @@ export function BuildMeal() {
   return (
     <section className="build" id="build" style={{ '--c': curry.color }}>
       <div className="build-bg" aria-hidden />
-      <div className="build-giant" aria-hidden>
-        <AnimatePresence mode="popLayout">
-          <motion.span key={c} initial={{ y: '60%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-60%', opacity: 0 }} transition={{ duration: 0.6, ease: SOFT }}>{curry.name.split(' ')[0]}</motion.span>
-        </AnimatePresence>
+      <div className="wrap build-head">
+        <p className="eyebrow-tag light"><span>03</span> Build your meal</p>
+        <h2 className="h-xl light"><Lines lines={['Make it yours.']} /></h2>
       </div>
-      <div className="wrap build-grid">
-        <div className="build-left">
-          <p className="eyebrow-tag light"><span>03</span> Build your meal</p>
-          <h2 className="h-xl light"><Lines lines={['Pick a kulcha.', 'Pick a curry.']} /></h2>
-          <div className="step">
-            <span className="step-n">Step 1 · Your kulcha</span>
+      <div className="build-stage">
+        <Scene3D Comp={MealScene} kulcha={k} curry={c} className="build-canvas" />
+      </div>
+      <div className="wrap">
+        <div className="dock">
+          <div className="dock-group">
+            <span className="dock-label">Kulcha</span>
             <div className="seg">
               {kulchas.map((x) => (
                 <button key={x.id} className={k === x.id ? 'on' : ''} onClick={() => pickKulcha(x.id)} aria-pressed={k === x.id}>
-                  {k === x.id && <motion.span layoutId="seg" className="seg-bg" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+                  {k === x.id && <motion.span layoutId="seg" className="seg-bg" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                   <span className="seg-t">{x.id === 'amritsari' ? 'Amritsari' : 'Tawa'}</span>
                 </button>
               ))}
             </div>
-            <p className="step-note">{kulcha.note}</p>
+          </div>
+          <div className="dock-group grow">
+            <span className="dock-label">Curry</span>
+            <div className="curry-row">
+              {curries.map((cu) => (
+                <button key={cu.id} className={`curry ${c === cu.id ? 'on' : ''}`} onClick={() => pickCurry(cu)} aria-pressed={c === cu.id} title={cu.tawaOnly ? 'Served with Tawa Kulcha' : undefined}>
+                  <span className="sw-dot" style={{ background: cu.color }} />
+                  {cu.name}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
-        <Scene3D Comp={MealScene} kulcha={k} curry={c} className="build-canvas" />
-        <div className="build-right">
-          <span className="script light">your plate</span>
-          <AnimatePresence mode="wait">
-            <motion.div key={k + c} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.4, ease: SOFT }}>
+        <div className="plate-info">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={k + c} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: SOFT }}>
               <h3 className="plate-name">{kulcha.name} <em>with</em> {curry.name}</h3>
               <p className="plate-text">{meals[`${k}-${c}`]}</p>
             </motion.div>
@@ -238,66 +234,64 @@ export function BuildMeal() {
           <Magnetic><a href={STORES_URL} target="_blank" rel="noreferrer" className="btn-yellow">Order at a store near you <Arrow /></a></Magnetic>
         </div>
       </div>
-      <div className="wrap">
-        <div className="swatches" role="group" aria-label="Step 2: your curry">
-          <span className="step-n">Step 2 · Your curry</span>
-          <div className="swatch-row">
-            {curries.map((cu) => (
-              <button key={cu.id} className={`swatch ${c === cu.id ? 'on' : ''}`} onClick={() => pickCurry(cu)} aria-pressed={c === cu.id}>
-                <span className="sw-dot" style={{ background: cu.color }} />
-                <span className="sw-name">{cu.name}</span>
-                {cu.tawaOnly && <small>Tawa only</small>}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   )
 }
 
-/* ================= Signatures: horizontal reel that leans with scroll speed ================= */
+/* ================= Menu spotlight: one dish big and bright at a time ================= */
+const SPOT_MS = 5000
 export function Signatures() {
-  const sec = useRef(null)
-  const track = useRef(null)
-  const [dist, setDist] = useState(0)
-  useLayoutEffect(() => {
-    const measure = () => setDist(Math.max(0, track.current.scrollWidth - window.innerWidth))
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [])
-  const { scrollYProgress } = useScroll({ target: sec, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, (v) => -v * dist)
-  const vel = useVelocity(scrollYProgress)
-  const skew = useSpring(useTransform(vel, [-1.5, 1.5], [-7, 7], { clamp: true }), { stiffness: 220, damping: 30 })
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const box = useRef(null)
+  const visible = useInView(box, { amount: 0.4 })
+  const run = visible && !paused
+  const dish = signatures[i]
+  const step = (d) => setI((v) => (v + d + signatures.length) % signatures.length)
+  useEffect(() => {
+    if (!run) return
+    const t = setTimeout(() => step(1), SPOT_MS)
+    return () => clearTimeout(t)
+  }, [run, i])
   return (
-    <section className="sig" id="signatures" ref={sec} style={{ height: `calc(${dist}px + 100vh)` }}>
-      <div className="sig-sticky">
-        <div className="wrap sig-head">
-          <div>
-            <p className="eyebrow-tag"><span>04</span> Signature plates</p>
-            <h2 className="h-serif">Plates worth <em>the drive.</em></h2>
-          </div>
-          <Magnetic><a href={MENU_URL} target="_blank" rel="noreferrer" className="btn-dark">Full menu <Arrow /></a></Magnetic>
+    <section className="spot" id="menu" ref={box}>
+      <div className="wrap spot-head">
+        <div>
+          <p className="eyebrow-tag"><span>04</span> Signature plates</p>
+          <h2 className="h-serif">Plates worth <em>the drive.</em></h2>
         </div>
-        <motion.div className="sig-track" ref={track} style={{ x }}>
-          {signatures.map((s, i) => (
-            <motion.figure key={s.name} className="sig-card" style={{ skewX: skew }} data-cursor="Yum!">
-              <div className="sig-img"><img src={s.img} alt={s.name} loading="lazy" draggable="false" /></div>
-              <figcaption>
-                <span className="sig-n">{String(i + 1).padStart(2, '0')}</span>
-                <span className="sig-name">{s.name}</span>
-                <span className="sig-tag">{s.tag}</span>
-              </figcaption>
-            </motion.figure>
-          ))}
-          <div className="sig-end">
-            <Sticker color="yellow">See the<br />full menu</Sticker>
-            <a href={MENU_URL} target="_blank" rel="noreferrer" className="sig-end-link">…and there's more on the menu <Arrow /></a>
+        <Magnetic><a href={MENU_URL} target="_blank" rel="noreferrer" className="btn-dark">Full menu <Arrow /></a></Magnetic>
+      </div>
+      <div className="wrap" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+        <div className="spot-stage" data-cursor="Yum!">
+          <AnimatePresence initial={false}>
+            <motion.img key={dish.img} src={dish.img} alt={`${dish.name}, ${dish.tag.toLowerCase()}`} className="spot-img"
+              initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: SOFT }} />
+          </AnimatePresence>
+          <div className="spot-arrows">
+            <button onClick={() => step(-1)} aria-label="Previous dish">←</button>
+            <button onClick={() => step(1)} aria-label="Next dish">→</button>
           </div>
-        </motion.div>
-        <div className="wrap"><div className="sig-bar"><motion.span style={{ scaleX: scrollYProgress }} /></div></div>
+        </div>
+        <div className="spot-row">
+          <div className="spot-info">
+            <span className="spot-count">{String(i + 1).padStart(2, '0')} <i>/ {String(signatures.length).padStart(2, '0')}</i></span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={dish.name} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: SOFT }}>
+                <h3 className="spot-name">{dish.name} <span className="spot-tag">{dish.tag}</span></h3>
+                <p className="spot-text">{dish.text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <div className="thumbs" role="tablist" aria-label="Dishes">
+            {signatures.map((s, n) => (
+              <button key={s.name} role="tab" aria-selected={n === i} aria-label={s.name} className={n === i ? 'on' : ''} onClick={() => setI(n)}>
+                <img src={s.img} alt="" loading="lazy" />
+                {n === i && <span className="thumb-bar" key={`${i}-${run}`} style={{ animationDuration: `${SPOT_MS}ms`, animationPlayState: run ? 'running' : 'paused' }} />}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -320,7 +314,6 @@ export function Proof() {
       <div className="wrap">
         <div className="proof-top">
           <p className="eyebrow-tag light"><span>05</span> India's No. 1 Kulcha Brand</p>
-          <Stamp text="EQUINOX LABS ✺ FOOD SAFETY AUDIT ✺ EQUINOX LABS ✺ FOOD SAFETY AUDIT ✺ " className="s3"><b>98.53</b>%</Stamp>
         </div>
         <div className="stats">
           {stats.map((s) => (
@@ -484,7 +477,6 @@ export function Footer() {
   )
   return (
     <footer className="footer" id="contact">
-      <div className="rays dim" aria-hidden />
       <div className="wrap foot-cta">
         <div>
           <h2 className="h-xxl light"><Lines lines={['Bhookh', 'lagi hai?']} /></h2>
